@@ -1,0 +1,618 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>구립조앤아이어린이집</title>
+<meta name="claude:search" content="서울 관악구에 있는 국공립 어린이집 구립조앤아이어린이집의 홈페이지입니다. 원 소개, 보육시간과 연장·거점형 야간연장보육, 연령별·특색 프로그램, 연간 행사, 급식과 안전, 입소 안내를 사진과 함께 보여 줍니다. 크림색 바탕에 갈색 손글씨 제목, 세모 깃발과 해님 장식으로 꾸민 그림책 느낌의 어린이집 웹사이트입니다.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gaegu:wght@700&family=Jua&family=Noto+Sans+KR:wght@400;500;700&display=swap">
+<style>
+:root{color-scheme:light dark;--hand:"Gaegu","Jua","Noto Sans KR";--bg:light-dark(#fdf6e6,#1f1812);--card:light-dark(#fffdf4,#2a2119);--ink:light-dark(#52351d,#f4eadb);--soft:light-dark(#7a5f48,#cdbba6);--green:light-dark(#6b8040,#a9c27a);--deep:light-dark(#5f7339,#151f10);--sun:#f6c86a;--coral:light-dark(#e06d48,#ff9a78);--sky:light-dark(#f8edd5,#2a241a);--line:light-dark(#eadcbf,#3d3226)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 "Noto Sans KR",system-ui,sans-serif;overflow-x:clip;word-break:keep-all}
+h1,h2,h3{font-family:var(--hand),"Noto Sans KR",sans-serif;font-weight:700;line-height:1.15;margin:0 0 .5em}
+h2{font-size:clamp(34px,5vw,50px)}h3{font-size:24px}
+img{display:block;max-width:100%}
+a{color:var(--green)}
+.wrap{max-width:1240px;margin:0 auto;padding:0 20px}
+section{padding:72px 0}
+.lead{color:var(--soft);max-width:68ch;margin:0 0 32px}
+.scroll{overflow-x:auto}html{scroll-padding-top:72px;scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+
+<style>
+header{position:sticky;top:0;z-index:10;background:var(--bg);border-bottom:1px solid var(--line)}
+header .wrap{display:flex;align-items:center;gap:20px;height:64px}
+.logo{font-family:var(--hand),sans-serif;font-size:22px;color:var(--green);text-decoration:none;flex:none}
+.logo b{color:var(--coral);font-weight:400}
+nav{display:flex;gap:4px;overflow-x:auto;margin-left:auto;scrollbar-width:none}
+nav a{flex:none;color:var(--ink);text-decoration:none;padding:10px 12px;border-radius:99px;font-size:15px;font-weight:500}
+nav a:hover,nav a:focus-visible{background:var(--sky);outline:none}
+@media(max-width:820px){header .wrap{height:auto;flex-wrap:wrap;padding-top:10px;gap:4px}nav{margin-left:0;width:100%}}
+</style>
+<header><div class="wrap">
+<a class="logo" href="#top">구립 <b>조앤아이</b> 어린이집</a>
+<nav>
+<a href="#about">원 소개</a><a href="#space">우리 원 모습</a><a href="#care">보육 안내</a><a href="#program">프로그램</a><a href="#events">행사</a><a href="#health">건강·안전</a><a href="#join">입소 안내</a><a href="#contact">오시는 길</a>
+</nav></div></header>
+
+<style>
+.hero{background:var(--bg);color:var(--ink);padding:0;overflow:hidden;position:relative}
+.hero::before{content:"";position:absolute;inset:0 0 auto 0;height:min(21vw,175px);background:url(img/bunting.png) center top/auto 100% no-repeat;pointer-events:none}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:40px;align-items:center;padding-block:calc(min(21vw,175px) + 24px) 56px}
+.tag{display:inline-block;background:var(--green);color:#fff;border:2px dashed rgba(255,255,255,.6);outline:3px solid var(--green);border-radius:16px;padding:4px 16px;font-family:var(--hand),sans-serif;font-size:22px;margin-bottom:16px}
+.hero h1{font-size:clamp(44px,7vw,80px);line-height:1.05;margin-bottom:12px}
+.hero .sub{font-family:var(--hand),sans-serif;font-size:clamp(24px,3vw,32px);color:var(--green);line-height:1.25;margin:0 0 14px}
+.hero .sub b{color:var(--coral);font-weight:inherit}
+.hero p{color:var(--soft);font-size:17px;max-width:42ch;margin:0 0 26px}
+.btns{display:flex;flex-wrap:wrap;gap:10px}
+.btn{display:inline-flex;align-items:center;min-height:48px;padding:0 22px;border-radius:99px;background:var(--coral);color:#fff;font-weight:700;text-decoration:none}
+.btn.ghost{background:transparent;color:var(--ink);border:2px solid var(--line)}
+.photo{position:relative}
+.photo img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:32px;border:8px solid var(--card);box-shadow:0 10px 30px rgba(82,53,29,.12)}
+.vid{position:relative;width:min(100%,430px);justify-self:center}
+.vid video{display:block;width:100%;aspect-ratio:376/504;object-fit:cover;border-radius:28px;border:8px solid var(--card);box-shadow:0 10px 30px rgba(82,53,29,.14);background:var(--card)}
+#snd{position:absolute;right:18px;bottom:18px;min-height:44px;padding:0 16px;border:0;border-radius:99px;background:rgba(82,53,29,.82);color:#fff;font:700 15px "Noto Sans KR",sans-serif;cursor:pointer}
+#snd:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
+.facts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));background:var(--green);color:#fff}
+.facts div{padding:22px 20px;border-right:1px solid rgba(255,255,255,.2)}
+.facts b{display:block;font-family:var(--hand),sans-serif;font-size:32px;line-height:1.1;color:#fff6d6}
+@media(max-width:820px){.hero .wrap{grid-template-columns:1fr}.facts{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>
+<section class="hero" id="top">
+<div class="wrap">
+<div>
+<span class="tag">구립조앤아이어린이집</span>
+<h1>놀이로 자라는<br>아이들</h1>
+<p class="sub">아이들의 꿈을 키우는<br><b>구립 조앤아이 어린이집</b></p>
+<p>관악구의 국공립 어린이집으로서 맞벌이 가정이 편안하게 믿고 맡길 수 있도록, 놀이 속에서 건강하고 행복하게 자라는 하루를 만듭니다.</p>
+<div class="btns"><a class="btn" href="#join">입소 안내 보기</a><a class="btn ghost" href="#contact">☎ 02-883-0312</a></div>
+</div>
+<div class="vid">
+<video id="heroVid" src="img/hero.mp4" poster="img/hero_poster.jpg" autoplay muted loop playsinline aria-label="놀이로 자라는 우리 아이들 카드뉴스 영상"></video>
+<button id="snd" type="button" aria-pressed="false">소리 켜기</button>
+</div>
+</div>
+<div class="facts">
+<div><b>2012</b>개원 · 2018 국공립 전환</div>
+<div><b>0~2세</b>영아 전문 · 총 정원 20명</div>
+<div><b>07:30–21:30</b>기본·연장·거점형 야간연장</div>
+<div><b>11명</b>원장·교사·조리사 등 교직원</div>
+</div>
+</section>
+
+<style>
+.greet{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:48px;align-items:start}
+.greet p{margin:0 0 14px}
+.sign{font-family:var(--hand),sans-serif;font-size:22px;color:var(--green);margin-top:20px}
+.phil{display:grid;gap:14px}
+.ph{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:18px 20px;display:grid;grid-template-columns:72px minmax(0,1fr);gap:14px;align-items:center}
+.ph h3{margin:0;font-size:24px;color:var(--c)}
+.ph ul{margin:0;padding:0;list-style:none;display:flex;flex-wrap:wrap;gap:6px}
+.ph li{background:var(--sky);border-radius:99px;padding:3px 12px;font-size:15px}
+@media(max-width:820px){.greet{grid-template-columns:1fr}}
+</style>
+<section id="about"><div class="wrap greet">
+<div>
+<h2>인사말</h2>
+<p>사랑스러운 아이들과의 첫 만남은 언제나 설레고 새롭습니다. 사랑과 정성으로 키워 오신, 세상에 하나뿐인 아이를 맡겨 주시는 부모님의 마음을 잘 알기에 책임감 또한 무겁게 느낍니다.</p>
+<p>구립 조앤아이어린이집은 지역사회의 국공립어린이집으로서 가정과 사회의 공동책임을 가지고, 맞벌이 가정이 편안하게 믿고 맡길 수 있는 어린이집이 되고자 합니다. 아이들의 행복은 곧 가정의 행복이며 사회의 행복이라 생각합니다.</p>
+<p>바른 교육을 실천하고 가족을 위한 지원을 아끼지 않으며, 꾸준한 교사교육과 연수로 전문성을 높여 영유아·학부모·교직원 모두가 행복한 어린이집이 되도록 최선을 다하겠습니다.</p>
+<div class="sign">구립 조앤아이어린이집 원장 권혁미</div>
+</div>
+<div class="phil">
+<div class="ph" style="--c:var(--coral)"><h3>어린이</h3><ul><li>건강한</li><li>창의적인</li><li>자연을 사랑하는</li></ul></div>
+<div class="ph" style="--c:var(--green)"><h3>교사</h3><ul><li>사랑이 있는</li><li>연구하는</li><li>전문적인</li></ul></div>
+<div class="ph" style="--c:#2f86b8"><h3>부모</h3><ul><li>참여하는</li><li>소통하는</li><li>신뢰하는</li></ul></div>
+<p style="color:var(--soft);margin:4px 0 0;font-size:15px">운영철학 — 건강한 영유아, 건강한 가정, 건강한 사회를 위한 기초가 되는 보육을 지향합니다. 「개정 0~2세 표준보육과정」에 근거합니다.</p>
+</div>
+</div></section>
+
+<style>
+.stat{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:32px}
+table{width:100%;border-collapse:collapse;background:var(--card);border-radius:18px;overflow:hidden}
+th,td{padding:12px 14px;text-align:left;border-bottom:1px solid var(--line);vertical-align:top}
+th{background:var(--green);color:#fff;font-weight:700;font-size:15px}
+tr:last-child td{border-bottom:0}
+.cls{display:inline-block;width:12px;height:12px;border-radius:50%;margin-right:8px;vertical-align:middle}
+.staff{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.staff div{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:12px 16px;display:flex;justify-content:space-between;gap:8px}
+.staff b{font-family:var(--hand),sans-serif;font-weight:400;font-size:22px;color:var(--green)}
+.note{font-size:14px;color:var(--soft);margin-top:10px}
+.hist{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:10px 28px;margin-top:20px}
+.hist div{display:grid;grid-template-columns:86px minmax(0,1fr);gap:10px;padding:8px 0;border-bottom:1px dashed var(--line);font-size:15px}
+.hist span{color:var(--coral);font-weight:700}
+details summary{cursor:pointer;font-weight:700;color:var(--green);min-height:44px;display:flex;align-items:center}
+@media(max-width:820px){.stat{grid-template-columns:1fr}}
+@media(max-width:600px){table{font-size:14px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 14px;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--soft);font-size:13px}.stack td:empty{display:none}.stack tr{border-bottom:1px solid var(--line)}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+<section><div class="wrap">
+<h2>우리 원 현황</h2>
+<p class="lead">서울시 관악구 관악로30길 12, 우성아파트 103동 101호 · 대지 148㎡ · 보육실 4, 유희실(휴식공간) 1, 조리실 1, 화장실 2, 자료실 1, 원장실 1</p>
+<div class="stat">
+<div>
+<h3>학급 구성 (2027년)</h3>
+<table class="stack"><thead><tr><th>반</th><th>연령</th><th>정원</th><th>편성학급</th><th>교사</th></tr></thead><tbody>
+<tr><td><span class="cls" style="background:#f6c443"></span>달님반</td><td>0세</td><td>3명</td><td>1</td><td>1명</td></tr>
+<tr><td><span class="cls" style="background:#ff9f68"></span>햇님반</td><td>0세</td><td>4명</td><td>2</td><td>2명</td></tr>
+<tr><td><span class="cls" style="background:#b07fe0"></span>무지개반</td><td>1세</td><td>8명</td><td>2</td><td>2명</td></tr>
+<tr><td><span class="cls" style="background:#4fb0e3"></span>하늘반</td><td>2세</td><td>5명</td><td>1</td><td>1명</td></tr>
+<tr><td><span class="cls" style="background:#9fc6d6"></span>구름반</td><td>연장보육반</td><td>5명</td><td>1</td><td>1명</td></tr>
+<tr><td><span class="cls" style="background:#3d4f8f"></span>별님반</td><td>거점형 야간연장반</td><td>5명</td><td>1</td><td>1명</td></tr>
+</tbody></table>
+<p class="note">연장보육(구름반)과 거점형 야간연장(별님반)은 하늘반·무지개반 교실에서 통합 운영합니다.</p>
+</div>
+<div>
+<h3>교직원 11명</h3>
+<div class="staff">
+<div>원장<b>1</b></div><div>담임교사<b>5</b></div><div>연장보육 교사<b>1</b></div><div>야간연장 교사<b>1</b></div><div>서울형 전임교사<b>1</b></div><div>조리사<b>1</b></div><div>보육도우미<b>1</b></div>
+</div>
+<p class="note">어린이집 운영에 따라 교직원 수는 바뀔 수 있습니다.</p>
+</div>
+</div>
+<details style="margin-top:28px"><summary>연혁 전체 보기 (2012 ~ 2026)</summary>
+<div class="hist" id="hist"></div>
+</details>
+</div></section>
+
+<style>
+.space{background:var(--card)}
+.gal{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.gal figure{margin:0}
+.gal img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:18px}
+.gal figcaption{font-size:15px;font-weight:500;padding:8px 4px 0}
+.gal .big{grid-column:span 2;grid-row:span 2}
+.gal .big img{aspect-ratio:auto;height:calc(100% - 34px)}
+@media(max-width:820px){.gal{grid-template-columns:repeat(2,minmax(0,1fr))}.gal .big{grid-column:span 2;grid-row:auto}.gal .big img{height:auto;aspect-ratio:4/3}}
+</style>
+<section class="space" id="space"><div class="wrap">
+<h2>우리 원 모습</h2>
+<p class="lead">가정처럼 편안하고 밝은 교실, 마음껏 움직일 수 있는 유희실, 매일 깨끗하게 관리하는 조리실과 화장실입니다.</p>
+<div class="gal">
+<figure class="big"><img src="img/0024.jpg" alt="넓은 유희실" loading="lazy"><figcaption>유희실</figcaption></figure>
+<figure><img src="img/000A.jpg" alt="달님반 교실" loading="lazy"><figcaption>달님반 (0세)</figcaption></figure>
+<figure><img src="img/0008.jpg" alt="햇님반 교실" loading="lazy"><figcaption>햇님반 (0세)</figcaption></figure>
+<figure><img src="img/0023.jpg" alt="무지개반 교실" loading="lazy"><figcaption>무지개반 (1세)</figcaption></figure>
+<figure><img src="img/0009.jpg" alt="하늘반 교실" loading="lazy"><figcaption>하늘반 (2세)</figcaption></figure>
+<figure><img src="img/0025.jpg" alt="조리실" loading="lazy"><figcaption>조리실</figcaption></figure>
+<figure><img src="img/0026.jpg" alt="유희실 화장실" loading="lazy"><figcaption>유희실 화장실</figcaption></figure>
+<figure><img src="img/0027.jpg" alt="하늘반 화장실" loading="lazy"><figcaption>하늘반 화장실</figcaption></figure>
+<figure><img src="img/004D.jpg" alt="교실에서 그림책을 보는 아이들" loading="lazy"><figcaption>교실 속 하루</figcaption></figure>
+</div>
+</div></section>
+
+<style>
+.hours{display:grid;gap:12px;margin-bottom:12px}
+.hr{display:grid;grid-template-columns:130px minmax(0,1fr);gap:12px;align-items:center}
+.track{position:relative;height:44px;background:var(--card);border:1px solid var(--line);border-radius:12px}
+.seg{position:absolute;top:4px;bottom:4px;border-radius:9px;color:#52351d;font-size:14px;font-weight:700;display:flex;align-items:center;padding:0 10px;white-space:nowrap;overflow:hidden}
+.axis{display:grid;grid-template-columns:130px minmax(0,1fr);gap:12px;font-size:13px;color:var(--soft)}
+.axis div:last-child{display:flex;justify-content:space-between}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px;margin-top:44px}
+.box{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:24px}
+.box ul{margin:0;padding-left:20px}.box li{margin:4px 0}
+.day{display:grid;gap:0}
+.day div{display:grid;grid-template-columns:118px minmax(0,1fr);gap:14px;padding:12px 0;border-bottom:1px solid var(--line)}
+.day span{font-weight:700;color:var(--green);font-variant-numeric:tabular-nums}
+.day p{margin:0;color:var(--soft);font-size:15px}
+.day b{color:var(--ink)}
+@media(max-width:820px){.two{grid-template-columns:1fr}.hr,.axis{grid-template-columns:86px minmax(0,1fr)}}
+</style>
+<section id="care"><div class="wrap">
+<h2>보육 안내</h2>
+<p class="lead">평일 아침 7시 30분부터 밤 9시 30분까지 돌봅니다. 일요일·법정공휴일·근로자의 날·선거일·대체공휴일은 쉽니다.</p>
+<div class="hours" id="hours"></div>
+<div class="axis"><div></div><div><span>07:30</span><span>12:00</span><span>16:00</span><span>19:30</span><span>21:30</span></div></div>
+<p class="note">토요보육(07:30~15:00)은 이용하려는 가정이 있을 때 당직교사를 배치해 운영하며, 이용 아동이 없으면 운영위원회 결정에 따라 쉴 수 있습니다.</p>
+
+<div class="two">
+<div class="box">
+<h3>하루 일과</h3>
+<div class="day" id="day"></div>
+<p class="note">어린이집 상황에 따라 바뀔 수 있습니다.</p>
+</div>
+<div style="display:grid;gap:20px;align-content:start">
+<div class="box">
+<h3>연장보육 (16:00~19:30)</h3>
+<p style="margin-top:0">연장보육을 미리 신청한 영아들이 연장반에서 전담교사와 함께 가정처럼 쉬며 자유롭게 놀이합니다. 연장보육 자격을 갖추면 보육료가 100% 지원됩니다.</p>
+<ul>
+<li><b>자격 신청</b> · 행정복지센터(동주민센터)</li>
+<li><b>이용 신청</b> · 구청 승인 후 어린이집에 ‘연장보육 이용신청서’ 제출</li>
+<li><b>자격 기준</b> · 취업, 구직, 다자녀(2명 이상), 한부모·조손·다문화가정, 저소득층, 장애·건강, 임신·출산, 학업, 장기부재 등</li>
+</ul>
+</div>
+<div class="box" style="background:var(--deep);color:#fff;border:0">
+<h3 style="color:var(--sun)">거점형 야간연장보육 (16:00~21:30)</h3>
+<p style="margin-top:0;color:#dfeee4">다른 어린이집·유치원에 다니는 취학 전 아이(0~7세)도 이용할 수 있습니다. 월 60시간까지 무료이며, 저녁식사비만 1식 2,200원을 부담합니다.</p>
+<ul style="color:#dfeee4">
+<li>서울시 보육포털서비스에서 회원가입·아동 등록 후 <b>이용 당일 오후 1시까지</b> 예약</li>
+<li>오후 4시 이후 보육도우미가 다니던 어린이집에서 우리 원까지 함께 걸어서 이동</li>
+<li>하원은 부모님이 우리 원으로 오셔서 데려가요</li>
+<li>처음 이용할 때는 전화로 먼저 상담해 주세요 · ☎ 02-883-0312</li>
+</ul>
+</div>
+</div>
+</div>
+
+<h3 style="margin-top:48px;font-size:28px">보육료 (2027년 1월부터)</h3>
+<table class="stack"><thead><tr><th>연령</th><th>반</th><th>정부 지원 보육료</th><th>부모 부담</th></tr></thead><tbody>
+<tr><td>0세</td><td>달님반 · 햇님반</td><td>619,000원</td><td>무상</td></tr>
+<tr><td>1세</td><td>무지개반</td><td>546,000원</td><td>무상</td></tr>
+<tr><td>2세</td><td>하늘반</td><td>452,000원</td><td>무상</td></tr>
+</tbody></table>
+<p class="note">한 달 출석일수가 11일 이상이면 보육료 전액이 지원되고, 6~10일이면 50%, 5일 이하이면 25%가 지원됩니다(나머지는 부모 부담). 질병·부상, 부모의 입원·출산 등은 출석 인정 특례로 인정됩니다. 보육료는 매월 아이행복카드로 아이사랑보육포털·ARS(1566-0244)·앱에서 결제합니다. 0~1세는 부모급여를 ‘보육료’로 전환 신청해야 연장보육료 등 추가 지원을 받을 수 있습니다. 퇴소 예정 시에는 30일 전에 알려 주세요.<br>연장보육료 지원 단가는 시간당 0세반 3,000원, 영아반 2,000원이며, 야간연장보육료는 시간당 4,000원입니다(2026년과 같음). 출처: 교육부 「2027년도 영유아보육료 지원 단가 안내」(2026.12.18).</p>
+</div></section>
+
+<style>
+.prog{background:var(--sky)}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:20px}
+.tabs button{min-height:48px;padding:0 20px;border-radius:99px;border:2px solid var(--green);background:var(--card);color:var(--ink);font:700 16px "Noto Sans KR",sans-serif;cursor:pointer}
+.tabs button[aria-selected=true]{background:var(--green);color:#fff}
+.tabs button:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
+.age{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.6fr);gap:28px;align-items:start}
+.age .photo img{border-radius:24px;aspect-ratio:4/3}
+.months{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.months div{background:var(--card);border-radius:16px;padding:12px 14px;font-size:14px;line-height:1.5}
+.months b{display:block;color:var(--coral);font-size:15px}
+.months em{font-style:normal;color:var(--soft);display:block;margin-top:2px}
+.qa{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:40px}
+.qa details{background:var(--card);border-radius:18px;padding:6px 20px 12px}
+.qa p{margin:4px 0 6px;color:var(--soft);font-size:15px}
+@media(max-width:900px){.age{grid-template-columns:1fr}.months{grid-template-columns:repeat(2,minmax(0,1fr))}.qa{grid-template-columns:1fr}}
+</style>
+<section class="prog" id="program"><div class="wrap">
+<h2>연령별 놀이 프로그램</h2>
+<p class="lead">「개정 0~2세 표준보육과정」에 따라 놀이 중심으로 운영합니다. 교사는 아이의 놀이를 관찰하고 따라가며 놀이가 배움으로 이어지도록 돕습니다.</p>
+<div class="tabs" role="tablist" id="tabs">
+<button role="tab" aria-selected="true" data-i="0">0세 햇님·달님반</button>
+<button role="tab" aria-selected="false" data-i="1">1세 무지개반</button>
+<button role="tab" aria-selected="false" data-i="2">2세 하늘반</button>
+</div>
+<div class="age">
+<div>
+<div class="photo"><img id="ageImg" src="img/age0.jpg" alt="0세 햇님·달님반 놀이 사진"></div>
+<p id="ageText" style="margin-top:18px"></p>
+</div>
+<div class="months" id="months"></div>
+</div>
+<div class="qa">
+<details><summary>놀이 중심? 집에서 놀이하면 되지 않나요?</summary><p>놀이하는 영유아는 주변과 관계를 맺고, 재미와 기쁨을 느끼며, 몸을 움직이고, 하고 싶은 것을 스스로 선택하고, 상상합니다. 또래·교사와 함께하는 놀이에서만 얻을 수 있는 경험이 있습니다.</p></details>
+<details><summary>놀이를 통해 무엇을 배우나요?</summary><p>또래와 협력하고 몰입하며 문제를 해결하는 과정에서 성취감, 배려, 따뜻함을 배웁니다. 놀이 규칙을 바꾸고 새로 만들며 자율성과 창의성이 자랍니다.</p></details>
+<details><summary>매일 같은 놀이만 하는데 괜찮나요?</summary><p>반복되는 놀이도 의미 있는 경험입니다. 같은 병원놀이라도 블록으로 병원을 짓고, 의사와 환자가 되어 보고, 치과·동물병원으로 관심이 넓어지며 다섯 영역을 통합적으로 경험합니다.</p></details>
+<details><summary>교사의 수업은 없나요?</summary><p>수업이 없는 것이 아니라 형식이 바뀐 것입니다. 교사는 아이의 놀이를 관찰해 계획을 세우고, 놀이를 넓혀 배움이 일어나도록 지원합니다.</p></details>
+</div>
+</div></section>
+
+<style>
+.spec h2 span{color:var(--green)}
+.feat{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px;align-items:center;margin-bottom:64px}
+.feat.rev>:first-child{order:2}
+.mos{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.mos img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:16px}
+.mos .w{grid-column:span 2;aspect-ratio:16/9}
+.kicker{display:inline-block;background:var(--sun);color:#52351d;border-radius:99px;padding:2px 12px;font-size:14px;font-weight:700;margin-bottom:10px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.chips span{border:1px solid var(--line);background:var(--card);border-radius:99px;padding:4px 12px;font-size:14px}
+.stop{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:12px}
+.stop figure{margin:0}
+.stop img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:16px}
+.stop figcaption{font-size:14px;font-weight:500;padding-top:6px;text-align:center}
+.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+@media(max-width:900px){.cards{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){.cards{grid-template-columns:1fr}}
+.cards article{background:var(--card);border:1px solid var(--line);border-radius:22px;overflow:hidden}
+.cards img{width:100%;aspect-ratio:4/3;object-fit:cover}
+.cards div{padding:16px 18px 20px}
+.cards h3{font-size:21px;margin-bottom:6px}
+.cards p{margin:0;font-size:15px;color:var(--soft)}
+.cards small{color:var(--coral);font-weight:700}
+@media(max-width:820px){.feat{grid-template-columns:1fr;gap:20px}.feat.rev>:first-child{order:0}}
+</style>
+<section class="spec"><div class="wrap">
+<h2>조앤아이 <span>특색 프로그램</span></h2>
+<p class="lead">자연과 그림책, 지구를 지키는 작은 실천이 우리 원의 하루에 담겨 있습니다.</p>
+
+<div class="feat">
+<div class="mos"><img class="w" src="img/0033.jpg" alt="텃밭에서 흙을 만지는 아이들" loading="lazy"><img src="img/0032.jpg" alt="선생님과 모종을 심는 아이" loading="lazy"><img src="img/0034.jpg" alt="무를 수확한 아이" loading="lazy"></div>
+<div>
+<span class="kicker">생태놀이</span>
+<h3 style="font-size:32px">GREEN 텃밭</h3>
+<p>아이들은 텃밭에서 흙을 만지고, 모종을 심고, 직접 키운 채소를 거두며 계절과 자연의 질서를 몸으로 배웁니다. 삶·땀·관계·감각·감성을 함께 기르는 생태 교육입니다.</p>
+<div class="chips"><span>3~4월 상추·감자 심기</span><span>5~6월 모내기·고구마 심기</span><span>7~8월 감자 수확</span><span>9~10월 무 심기·고구마 수확</span><span>11~12월 무 수확·김장</span></div>
+</div>
+</div>
+
+<div class="feat rev">
+<div class="mos"><img class="w" src="img/004C.jpg" alt="플라스틱 장난감 나눔 활동" loading="lazy"><img src="img/004A.jpg" alt="씨드밤 만들기" loading="lazy"><img src="img/0047.jpg" alt="잔반 없는 날 빈 식판을 든 아이" loading="lazy"></div>
+<div>
+<span class="kicker">놀이로 실천하는 ESD 환경교육</span>
+<h3 style="font-size:32px">탄소뿜뿜 STOP</h3>
+<p>매달 환경 그림책을 함께 읽고(「지구가 감기에 걸렸어요」, 「플라스틱 섬」, 「나는 쓰레기가 아니야」 등) 놀이로 이어 갑니다. 가정에서도 옷 되살림, 장바구니 쓰기, 병뚜껑·우유팩 모으기, 잔반 없는 날에 함께 참여하며 탄소발자국 스탬프를 모아요.</p>
+</div>
+</div>
+
+<div class="stop" style="margin:-24px 0 64px">
+<figure><img src="img/0044.jpg" alt="" loading="lazy"><figcaption>옷 되살림</figcaption></figure>
+<figure><img src="img/0045.jpg" alt="" loading="lazy"><figcaption>장바구니 사용</figcaption></figure>
+<figure><img src="img/0046.jpg" alt="" loading="lazy"><figcaption>병뚜껑 모으기</figcaption></figure>
+<figure><img src="img/0048.jpg" alt="" loading="lazy"><figcaption>병뚜껑 거북이 구출</figcaption></figure>
+<figure><img src="img/0049.jpg" alt="" loading="lazy"><figcaption>우유팩 모으기</figcaption></figure>
+<figure><img src="img/0042.jpg" alt="" loading="lazy"><figcaption>탄소발자국 스탬프투어</figcaption></figure>
+</div>
+
+<div class="cards">
+<article><img src="img/special.jpg" alt="새마을놀이 스페셜 데이에 초록 티셔츠를 입고 나란히 앉은 아이들" loading="lazy"><div><small>매월</small><h3>스페셜 데이</h3><p>꿀벌의 모험, Yellow Day, 인어공주, 복고 새마을놀이, 콩 맷돌놀이, 동물병원&amp;펫샵, 불가마찜질방까지 — 신체·촉감·음악·역할놀이로 새롭고 즐거운 경험을 선물해요.</p></div></article>
+<article><img src="img/004F.jpg" alt="그림책 속 겨울 장면을 꾸민 놀이판" loading="lazy"><div><small>전체 원아 · 매일</small><h3>그림책이 좋아</h3><p>그림책 달력을 활용해 매일 음악·감정·인성·창의 그림책을 읽으며 상상력과 문해력의 뿌리를 길러요.</p></div></article>
+<article><img src="img/0048.jpg" alt="병뚜껑과 재활용품으로 꾸민 바다에서 노는 아이들" loading="lazy"><div><small>월 1회</small><h3>UP사이클링 놀이</h3><p>버려지는 재료를 새 놀잇감으로 바꾸며 환경 감수성과 창의력, 자원을 아끼는 마음을 키워요.</p></div></article>
+<article><img src="img/0017.jpg" alt="초록별 도보미 월별 교구" loading="lazy"><div><small>2세</small><h3>초록별 도보미</h3><p>‘지구의 친구이자 보호자’가 되는 자연놀이 ECO 프로그램이에요. 다양한 체험으로 지구를 지키는 주인공으로 자라요.</p></div></article>
+<article><img src="img/0018.jpg" alt="두뇌발달 오감 책놀이 교구" loading="lazy"><div><small>1세</small><h3>브레이니</h3><p>놀이 그림책·생활 그림책·단어책과 연계한 오감 책놀이로 균형 잡힌 두뇌 발달과 상상력을 도와요.</p></div></article>
+<article><img src="img/004E.jpg" alt="도서관에서 책을 보는 아이들" loading="lazy"><div><small>월 1회 · 월 2회</small><h3>글빛정보도서관 · 구연동화</h3><p>동네 도서관을 찾아가 책과 친해지고, 싱글벙글 교육센터 선생님의 구연동화로 언어와 공감 능력을 키워요.</p></div></article>
+</div>
+</div></section>
+
+<style>
+.week{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;margin-bottom:24px}
+.week div{background:var(--card);border-radius:18px;padding:14px;text-align:center;border-top:6px solid var(--c)}
+.week b{display:block;font-family:var(--hand),sans-serif;font-weight:400;font-size:24px}
+.week span{font-size:14px;color:var(--soft)}
+@media(max-width:700px){.week{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>
+<section style="background:var(--card)"><div class="wrap">
+<h2>특별활동 (2세 하늘반 기준)</h2>
+<p class="lead">신청한 아이만 외부 전문강사와 함께 참여하며, 참여하지 않는 아이는 대체 프로그램으로 즐겁게 지냅니다. 1세반 시작 시기는 따로 안내드립니다.</p>
+<div class="week">
+<div style="--c:#ff9f68"><b>월</b>오감퍼포먼스<br><span>오감 놀이</span></div>
+<div style="--c:#4fb0e3"><b>화</b>윤선생 영어<br><span>정글비트</span></div>
+<div style="--c:var(--sun)"><b>수</b>스페셜 데이<br><span>현장학습 (월 1회)</span></div>
+<div style="--c:var(--green)"><b>목</b>영아체육<br><span>GREEN 텃밭</span></div>
+<div style="--c:#b07fe0"><b>금</b>글빛정보도서관<br><span>월 1회</span></div>
+</div>
+<style>.five{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px}.five figure{margin:0}.five img{width:100%;aspect-ratio:3/4;object-fit:cover;border-radius:18px}.five figcaption{font-weight:700;text-align:center;padding-top:8px}@media(max-width:700px){.five{grid-template-columns:repeat(2,minmax(0,1fr))}}</style>
+<div class="five">
+<figure><img src="img/sp_ogam.jpg" style="object-position:50% 45%" alt="수박 소품을 안고 웃는 아이들" loading="lazy"><figcaption>오감퍼포먼스</figcaption></figure>
+<figure><img src="img/sp_eng.jpg" alt="선생님과 감정 카드로 영어 놀이하는 아이" loading="lazy"><figcaption>윤선생 영어</figcaption></figure>
+<figure><img src="img/sp_special.jpg" alt="키에 콩을 담아 노는 아이들" loading="lazy"><figcaption>스페셜 데이</figcaption></figure>
+<figure><img src="img/sp_gym.jpg" style="object-position:50% 40%" alt="스카프를 들고 체육 활동하는 아이들" loading="lazy"><figcaption>영아체육</figcaption></figure>
+<figure><img src="img/sp_farm.jpg" style="object-position:50% 25%" alt="텃밭에서 뽑은 무를 들어 올린 아이" loading="lazy"><figcaption>텃밭 활동</figcaption></figure>
+</div>
+</div></section>
+
+<style>
+.ev{background:var(--deep);color:#fff}
+.ev .lead{color:#cfe3d6}
+.cal{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-bottom:40px}
+.cal div{background:rgba(255,255,255,.07);border-radius:18px;padding:14px 16px}
+.cal b{font-family:var(--hand),sans-serif;font-weight:400;font-size:24px;color:var(--sun);display:block}
+.cal ul{margin:4px 0 0;padding-left:18px;font-size:14px;line-height:1.55;color:#e4efe8}
+.slider{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:10px}
+.slider figure{flex:0 0 min(78%,340px);scroll-snap-align:start;margin:0}
+.slider img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:20px}
+.slider figcaption{padding:8px 4px 0;font-weight:500}
+.sbtn{display:flex;gap:10px;justify-content:flex-end;margin-bottom:12px}
+.sbtn button{width:48px;height:48px;border-radius:50%;border:2px solid rgba(255,255,255,.5);background:transparent;color:#fff;font-size:20px;cursor:pointer}
+.sbtn button:focus-visible{outline:3px solid var(--sun)}
+@media(max-width:900px){.cal{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>
+<section class="ev" id="events"><div class="wrap">
+<h2>2026년 연간 행사</h2>
+<p class="lead">매달 생일잔치와 글빛정보도서관 나들이가 있고, 텃밭·현장학습·스페셜 데이가 계절을 따라 이어집니다. 부모참여수업은 연 3회입니다.</p>
+<div class="cal" id="cal"></div>
+<div style="display:flex;justify-content:space-between;align-items:end;gap:12px;flex-wrap:wrap">
+<h3 style="font-size:28px;margin:0 0 12px">행사 사진</h3>
+<div class="sbtn"><button id="prev" aria-label="이전 사진">‹</button><button id="next" aria-label="다음 사진">›</button></div>
+</div>
+<div class="slider" id="slider" tabindex="0" aria-label="행사 사진"></div>
+<p class="note" style="color:#cfe3d6">일정은 어린이집 상황에 따라 바뀔 수 있습니다.</p>
+</div></section>
+
+<style>
+.parent{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:32px;align-items:start}
+.pgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.pgrid figure{margin:0}
+.pgrid img{width:100%;aspect-ratio:3/4;object-fit:cover;border-radius:16px}
+.pgrid figcaption{font-size:14px;padding-top:6px;font-weight:500}
+@media(max-width:820px){.parent{grid-template-columns:1fr}}
+</style>
+<section><div class="wrap parent">
+<div>
+<h2>부모님과 함께</h2>
+<p class="lead" style="margin-bottom:20px">부모참여수업 3회, 부모교육 1회, 학부모 면담 2회와 운영위원회(연 4회)로 함께 어린이집을 만들어 갑니다. 원하시면 미리 알려 주시고 창문 너머로 보육 활동을 참관하실 수도 있어요.</p>
+<table class="stack"><thead><tr><th>시기</th><th>함께하는 일</th></tr></thead><tbody>
+<tr><td>3월 · 2월</td><td>오리엔테이션, 운영위원회</td></tr>
+<tr><td>4월 · 10월</td><td>1·2학기 학부모 면담</td></tr>
+<tr><td>5월</td><td>텃밭 상추 수확, 부모교육 ‘반찬 만들기’</td></tr>
+<tr><td>6월</td><td>부모참여수업 ‘Yellow Day’, 만족도 조사</td></tr>
+<tr><td>7월</td><td>부모참여수업 ‘서울형키즈카페 은천동점’ (0세반)</td></tr>
+<tr><td>9월</td><td>부모참여수업 ‘게으른 농부’, 식품나눔의 날</td></tr>
+<tr><td>11월</td><td>플라스틱 장난감 나눔 바자회</td></tr>
+</tbody></table>
+</div>
+<div class="pgrid">
+<figure><img src="img/005B.jpg" alt="" loading="lazy"><figcaption>어버이날</figcaption></figure>
+<figure><img src="img/005C.jpg" alt="" loading="lazy"><figcaption>꽃 그리는 아이</figcaption></figure>
+<figure><img src="img/005E.jpg" alt="" loading="lazy"><figcaption>서울형키즈카페</figcaption></figure>
+<figure><img src="img/005F.jpg" alt="" loading="lazy"><figcaption>서울형키즈카페</figcaption></figure>
+<figure><img src="img/0061.jpg" alt="" loading="lazy"><figcaption>중부시장 나들이</figcaption></figure>
+<figure><img src="img/0063.jpg" alt="" loading="lazy"><figcaption>별이 빛나는 밤에</figcaption></figure>
+</div>
+</div></section>
+
+<style>
+.hl{background:var(--sky)}
+.meal{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:32px;align-items:center;margin-bottom:48px}
+.meal ul{padding-left:20px;margin:0}.meal li{margin:6px 0}
+.trays{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.trays img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:18px}
+.safe{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+@media(max-width:820px){.meal,.safe{grid-template-columns:1fr}}
+</style>
+<section class="hl" id="health"><div class="wrap">
+<h2>건강 · 영양 · 안전</h2>
+<div class="meal">
+<div>
+<h3 style="font-size:28px">조리사가 매일 직접 만드는 저염 급식</h3>
+<ul>
+<li>식재료는 매일 새벽 풀무원푸드머스·서울든든급식에서 신선하게 들어옵니다.</li>
+<li>관악구 어린이급식관리지원센터 영양사가 짠 식단으로 점심과 오전·오후 간식(연장반은 저녁 포함)을 만듭니다.</li>
+<li>화학조미료 대신 새우·다시마·멸치·무·양파로 국물을 내고, 국과 김치의 염도를 측정해 저염식을 지킵니다.</li>
+<li>식품 알레르기가 있는 아이에게는 대체식을 제공합니다.</li>
+<li>식단과 급식 사진은 키즈노트와 서울시 보육포털서비스에서 매일 확인하실 수 있어요.</li>
+</ul>
+</div>
+<div class="trays"><img src="img/0084.jpg" alt="잡곡밥과 반찬이 담긴 식판" loading="lazy"><img src="img/0085.jpg" alt="흰밥과 국, 반찬이 담긴 식판" loading="lazy"></div>
+</div>
+<div class="safe">
+<div class="box"><h3>안전교육</h3><p style="margin:0;color:var(--soft)">성폭력·아동학대 예방, 실종·유괴 예방, 감염병·약물 오남용 예방, 재난대비, 교통안전, 생활안전 교육을 연간 계획에 따라 매달 진행합니다.</p></div>
+<div class="box"><h3>매월 소방대피 · 비상대응 훈련</h3><p style="margin:0;color:var(--soft)">화재 상황을 달마다 바꿔 대피 훈련을 하고, 지진·미세먼지·감염병·태풍·폭설 등 비상 상황 대응 훈련도 함께 합니다.</p></div>
+<div class="box"><h3>건강한 하루</h3><p style="margin:0;color:var(--soft)">등원 때 건강 상태를 키즈노트로 공유하고, 투약은 키즈노트 투약의뢰서로만 합니다. 신체 계측은 18개월 미만 2개월마다, 이후 6개월마다 합니다.</p></div>
+</div>
+<div class="stop" style="margin-top:20px">
+<figure><img src="img/0064.jpg" alt="" loading="lazy"><figcaption>소방대피훈련</figcaption></figure>
+<figure><img src="img/0066.jpg" alt="" loading="lazy"><figcaption>대피 후 인원 확인</figcaption></figure>
+<figure><img src="img/0065.jpg" alt="" loading="lazy"><figcaption>소방대피훈련</figcaption></figure>
+</div>
+</div></section>
+
+<style>
+.steps{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;margin:20px 0 10px}
+.steps>div{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px;position:relative}
+.steps b{font-family:var(--hand),sans-serif;font-weight:400;font-size:22px;color:var(--coral);display:block}
+.steps strong{display:block;margin:2px 0 6px}
+.steps p{margin:0;font-size:14px;color:var(--soft)}
+.bar{height:10px;border-radius:99px;background:var(--line);margin-top:10px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--green);border-radius:99px}
+@media(max-width:900px){.steps{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>
+<section id="join"><div class="wrap">
+<h2>입소 안내</h2>
+<p class="lead">처음 어린이집에 오는 아이가 편안하게 적응하도록 부모님과 함께 천천히 시작합니다.</p>
+<h3 style="font-size:26px">신입 원아 적응 프로그램 (5주)</h3>
+<div class="steps">
+<div><b>1주</b><strong>1시간 · 보호자와 함께</strong><p>교실 둘러보기, 자유놀이. 부모님은 곁에 있으며 교사와 신뢰를 쌓아요.</p><div class="bar"><i style="width:12%"></i></div></div>
+<div><b>2주</b><strong>30분 ~ 1시간</strong><p>간식과 자유놀이. 인사하고 헤어지는 연습을 해요.</p><div class="bar"><i style="width:22%"></i></div></div>
+<div><b>3주</b><strong>점심 전까지</strong><p>일과에 차츰 적응해요. 적응 행동을 격려해 주세요.</p><div class="bar"><i style="width:45%"></i></div></div>
+<div><b>4주</b><strong>점심식사까지</strong><p>실외놀이와 점심을 함께해요.</p><div class="bar"><i style="width:65%"></i></div></div>
+<div><b>5주</b><strong>낮잠까지</strong><p>하루 일과의 규칙에 익숙해져요.</p><div class="bar"><i style="width:100%"></i></div></div>
+</div>
+<p class="note">아이마다 적응 속도가 달라 담임교사와 상담해 개별로 진행하고, 적응 상황을 부모님과 자주 나눕니다.</p>
+
+<div class="two">
+<div class="box">
+<h3>필요 서류</h3>
+<ul>
+<li><b>공통</b> · 입학원서, 영유아건강검진, 예방접종확인서, 주민등록등본</li>
+<li><b>맞벌이</b> · 부·모 각각 재직증명서와 국민연금 또는 건강보험 가입확인서</li>
+<li><b>자영업</b> · 사업자등록증 사본, 소득금액증명원 또는 부가가치세 과세표준증명원</li>
+</ul>
+<p class="note">서류는 입소 7일 전 이후에 발급받아 주세요. (예: 3월 1일 입소 → 2월 23일 이후 발급)</p>
+</div>
+<div class="box">
+<h3>개인 준비물 <span style="font-size:15px;color:var(--coral);font-family:'Noto Sans KR'">모든 물건에 이름을 써 주세요</span></h3>
+<ul>
+<li>낮잠 이불 (작은 요·이불 100×120cm 이내, 베개)</li>
+<li>실리콘 턱받이 (0·1세)</li>
+<li>로션 1개, 물티슈 2개</li>
+<li>여벌 옷 (상하의 1벌, 양말, 팬티)</li>
+<li>기저귀 1팩 (기저귀 하는 영아)</li>
+<li>양치컵(손잡이 있는 것)·칫솔·치약</li>
+<li>빨대 물통 — 매일 물을 담아 보내 주세요</li>
+</ul>
+</div>
+</div>
+</div></section>
+
+<style>
+.talk{background:var(--card)}
+.sns{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.sns .box{display:grid;grid-template-columns:96px minmax(0,1fr);gap:16px;align-items:center}
+.sns img{width:96px;height:96px;border-radius:12px;background:#fff}
+.sns h3{margin-bottom:4px}
+.sns p{margin:0;font-size:15px;color:var(--soft)}
+@media(max-width:900px){.sns{grid-template-columns:1fr}}
+</style>
+<section class="talk"><div class="wrap">
+<h2>원과 부모님의 소통</h2>
+<p class="lead">가정통신문은 매주 금요일 키즈노트로 보내 드리고, 아이들의 일상은 인스타그램과 블로그에서도 만나실 수 있어요.</p>
+<div class="sns">
+<div class="box"><div style="width:96px;height:96px;border-radius:20px;background:var(--sun);display:grid;place-items:center;font-family:var(--hand),sans-serif;font-size:24px;color:#52351d">키즈<br>노트</div><div><h3>키즈노트</h3><p>알림장·공지·식단·투약의뢰서·귀가동의. 입소 후 원장님이 초대 문자를 보내 드려요. 알림장은 오전 10시까지 부탁드려요.</p></div></div>
+<div class="box"><img src="img/0004.jpg" alt="인스타그램 QR 코드"><div><h3>인스타그램</h3><p>QR 코드를 찍거나 인스타그램에서 ‘구립조앤아이’를 검색해 주세요.</p></div></div>
+<div class="box"><img src="img/0003.jpg" alt="네이버 블로그 QR 코드"><div><h3>네이버 블로그</h3><p>QR 코드를 찍거나 네이버 블로그에서 ‘구립조앤아이’를 검색해 주세요.</p></div></div>
+</div>
+</div></section>
+
+<style>
+footer{background:var(--deep);color:#e4efe8;padding:56px 0 40px}
+footer .wrap{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:32px}
+footer h2{color:var(--sun)}
+footer dl{display:grid;grid-template-columns:90px minmax(0,1fr);gap:10px 12px;margin:0}
+footer dt{color:#a9c4b3}footer dd{margin:0}
+footer a{color:#fff}
+.tel{font-family:var(--hand),sans-serif;font-size:40px;color:#fff;text-decoration:none;display:block;margin:4px 0 12px}
+.copy{grid-column:1/-1;border-top:1px solid rgba(255,255,255,.15);padding-top:18px;font-size:14px;color:#a9c4b3}
+@media(max-width:820px){footer .wrap{grid-template-columns:1fr}}
+</style>
+<!-- 실제 홈페이지 주소로 옮긴 뒤 아래 주석 표시를 지우면 스포티파이 플레이어가 나옵니다 (이 미리보기 화면에서는 막혀 있음)
+<section style="padding:40px 0"><div class="wrap"><h3>우리 원 노래</h3>
+<iframe src="https://open.spotify.com/embed/track/0RvTlzTQ90E8wCWarVWeXV" width="100%" height="152" frameborder="0" allow="encrypted-media" loading="lazy" style="border-radius:12px"></iframe>
+</div></section>
+-->
+<footer id="contact"><div class="wrap">
+<div>
+<h2>오시는 길</h2>
+<dl>
+<dt>주소</dt><dd>서울특별시 관악구 관악로30길 12, 103동 101호 (우성아파트)</dd>
+<dt>운영</dt><dd>평일 07:30 ~ 21:30 (기본 · 연장 · 거점형 야간연장)<br>토요일 07:30 ~ 15:00 (수요가 있을 때)</dd>
+<dt>휴원</dt><dd>일요일, 법정공휴일, 근로자의 날, 선거일, 대체공휴일</dd>
+</dl>
+</div>
+<div>
+<div style="color:#a9c4b3">입소·상담 문의</div>
+<a class="tel" href="tel:028830312">02-883-0312</a>
+<p style="margin:0">국공립 · 서울형 모아어린이집 · 거점형 야간연장보육 지정 어린이집<br>인스타그램 · 네이버 블로그 ‘구립조앤아이’</p>
+</div>
+<div class="copy">© 구립조앤아이어린이집 · 내용은 2026 운영안내 책자를 바탕으로 하며 어린이집 상황에 따라 바뀔 수 있습니다.</div>
+</div></footer>
+
+<script>
+{
+const hv=document.getElementById('heroVid'),sb=document.getElementById('snd');
+sb.addEventListener('click',()=>{hv.muted=!hv.muted;if(!hv.muted)hv.play().catch(()=>{});sb.textContent=hv.muted?'소리 켜기':'소리 끄기';sb.setAttribute('aria-pressed',String(!hv.muted))});
+const hist=[["2012.07","조앤아이 어린이집 개원"],["2013.07","평가인증 통과"],["2014","관악구 우수 어린이집 선정"],["2015","관악구 우수 어린이집 · 저염 실천 어린이집 선정"],["2016.08","평가인증 재인증"],["2016.11","관악구청 모범 교사 표창 · 서울형 어린이집 통과"],["2017.11","관악구청 모범 교사 표창 · 열린어린이집 우수형 선정"],["2018.03","국공립 어린이집으로 전환"],["2018.09","평가인증 재인증 · 아이조아 컨설팅 수료"],["2018.12","서울시 저염 어린이집 선정"],["2019.03","아토피·천식 지정 어린이집 선정"],["2020.11","열린어린이집 선정"],["2021.11","열린어린이집 재선정"],["2022.11","열린어린이집 재선정"],["2022.12","관악구청 모범 원장 표창"],["2023.01","교사 대 아동비율(0세반 1:2) 개선 시범 어린이집"],["2023.02","평가인증 재인증"],["2023.03","국공립 어린이집 재위탁 선정"],["2023.09","CJ프레시웨이 공모전 ‘아이누리 브로리상’"],["2023.11","업사이클링 명칭 공모전 최우수상 · 서울시 보육대전 1분 영화 장려상"],["2023.12","관악구 ‘서울형 전임교사’ 지원"],["2024.01","거점형 야간연장보육 시설 지정"],["2024.02","서울형 모아어린이집 ‘함께 GREEN 관악’ 선정"],["2024.10","서울시 보육대전 1분 영화 공모전 입선"],["2024.11","관악구청 모범 교사 표창"],["2025.01","관악구 업사이클링 놀이공모전 최우수상"],["2025.11","관악구청 모범 교사 표창"],["2025.12","관악구의회 모범 원장 표창 · 조리사 위생지킴이상"],["2026.02","평가제 시행"]];
+document.getElementById('hist').innerHTML=hist.map(([d,t])=>`<div><span>${d}</span>${t}</div>`).join('');
+
+const span=[7.5,21.5],pct=h=>(h-span[0])/(span[1]-span[0])*100;
+const hours=[["기본보육",7.5,16,"#ffc93c","07:30 – 16:00"],["연장보육",16,19.5,"#8fd3a8","16:00 – 19:30"],["야간연장",17.5,21.5,"#9cc8ff","17:30 – 21:30"],["거점형 야간",16,21.5,"#c9b0f2","16:00 – 21:30"]];
+document.getElementById('hours').innerHTML=hours.map(([n,a,b,c,t])=>`<div class="hr"><b>${n}</b><div class="track"><div class="seg" style="left:${pct(a)}%;width:${pct(b)-pct(a)}%;background:${c}">${t}</div></div></div>`).join('');
+
+const day=[["07:30 – 09:00","등원 · 통합보육","반갑게 인사하고 소지품 정리"],["09:00 – 09:30","오전 간식","손 씻고 바르게 앉아 간식 먹기"],["09:30 – 11:00","오전 자유놀이","원하는 영역에서 스스로 골라 놀이"],["11:00 – 11:50","실외활동","기저귀 갈이 후 외투 입고 바깥 놀이"],["11:50 – 12:50","점심 · 양치","식사 후 교사와 함께 양치"],["12:50 – 15:00","낮잠 · 휴식","조용한 음악을 들으며 낮잠"],["15:00 – 15:30","오후 간식","손 씻고 간식 먹기"],["15:30 – 16:00","오후 놀이 · 귀가","친구들과 인사 나누고 하원"],["16:00 – 21:30","연장 · 야간연장","통합보육실에서 놀이와 휴식, 저녁식사"]];
+document.getElementById('day').innerHTML=day.map(([t,a,b])=>`<div><span>${t}</span><p><b>${a}</b> · ${b}</p></div>`).join('');
+
+const ages=[
+{img:"img/age0.jpg",text:"스스로 기고, 앉고, 서고, 걷게 되며 울음·미소·몸짓으로 소통하기 시작하는 시기예요. 낯가림과 분리불안이 생기므로 안정적인 애착과 오감 탐색을 중심으로 놀이합니다.",m:[["3월","낯설어요","까꿍판·스카프, 촉감 길"],["4월","우리 반이에요","선생님과 놀기, 로션 마사지"],["5월","느껴요","계란판·촉감판 탐색"],["6월","먹으며 느껴요","조물조물 바나나"],["7월","즐거운 여름","수박 놀이, 물놀이"],["8월","움직여요","기기·앉기, 차가운 얼음"],["9월","알록달록 가을","나뭇잎, 종이 숲"],["10월","가을 열매","솔방울·밤, 울퉁불퉁 고구마"],["11월","재미있는 놀이","스카프·공, 반죽 놀이"],["12월","추운 겨울","상자 놀이, 뻥튀기"],["1월","옹알이 해요","종이컵 전화기, 말랑 귤"],["2월","좋아해요 · 설날","복주머니, 비닐 바람 놀이"]]},
+{img:"img/age1s.jpg",text:"걷고 뛰며 환경을 적극적으로 탐색하고, ‘싫어!’로 자기 의지를 표현하기 시작하는 시기예요. 아이의 의견을 존중하고 오감 놀이로 감각과 자율성을 키웁니다.",m:[["3월","새로워요","캐노피 보자기 놀이"],["4월","따뜻한 봄","봄 동식물 · 꿀벌의 모험"],["5월","나는 소중해요","거울 보기, 인형 돌보기"],["6월","오감놀이","물·모래놀이 · Yellow Day"],["7월","더운 여름","물 담기·튀기기"],["8월","좋아하는 놀이","뜰채, 목욕 놀이"],["9월","배변 놀이","인형 기저귀 갈기 · 새마을놀이"],["10월","선선한 가을","낙엽 만지기 · 콩 맷돌놀이"],["11월","몸으로 놀아요","기어가기·오르내리기"],["12월","추운 겨울","겨울용품 · 동물병원&펫샵"],["1월","함께 놀이해요","공굴리기 · 불가마찜질방"],["2월","많이 자랐어요","사진 보며 성장 돌아보기"]]},
+{img:"img/age2s.jpg",text:"몸의 균형이 잡히고 말이 폭발적으로 늘며, 독립심이 커지는 시기예요. 바른 생활습관과 스스로 하는 힘을 기르고, 호기심을 칭찬과 격려로 키워 유아기를 준비합니다.",m:[["3월","즐거운 우리 반","어린이집 주변 탐색"],["4월","따뜻한 봄","봄꽃 관찰 · 꿀벌의 모험"],["5월","가족","우리 가족, 우리 동네, 지구"],["6월","곤충","보호색 탐험 · Yellow Day"],["7월","신나는 여름","물놀이, 꿀벌 지키기"],["8월","여름 · 탈 것","비 오는 날, 교통기관"],["9월","가을 · 추석","자연물 놀이 · 새마을놀이"],["10월","색깔과 모양","색으로 감정 표현 · 콩 맷돌"],["11월","빛과 그림자","공룡 화석, 손전등"],["12월","겨울","크리스마스 · 동물병원&펫샵"],["1월","놀잇감","남북극 마을 · 불가마찜질방"],["2월","성장 · 설날","형님놀이, 추억의 사진관"]]}];
+const tabs=[...document.querySelectorAll('#tabs button')];
+const show=i=>{const a=ages[i];tabs.forEach((b,j)=>b.setAttribute('aria-selected',j==i));const im=document.getElementById('ageImg');im.src=a.img;im.style.objectPosition=a.pos||'50% 50%';im.alt=tabs[i].textContent+' 놀이 사진';document.getElementById('ageText').textContent=a.text;document.getElementById('months').innerHTML=a.m.map(([m,t,p])=>`<div><b>${m}</b>${t}<em>${p}</em></div>`).join('')};
+tabs.forEach((b,i)=>b.addEventListener('click',()=>show(i)));
+show(0);
+
+const cal=[["3월",["입학 · 적응 기간","텃밭 둘러보기"]],["4월",["신체 계측","지구의 날","꿀벌의 모험 (어린이날)","상추·씨감자 심기"]],["5월",["딸기농장 (모아의 날)","체리농장","상추 수확"]],["6월",["모내기","Yellow Day 부모참여","블루베리농장","고구마 심기 · 감자 수확"]],["7월",["키즈카페 부모참여 (0세)","인어공주 · 물놀이","고마워토토 수박"]],["8월",["탄소뿜뿜 STOP","도서관 · 생일잔치"]],["9월",["‘게으른 농부’ 부모참여","추석 · 새마을놀이","무 심기"]],["10월",["콩 맷돌놀이","추수 활동","고구마 수확"]],["11월",["추수·탈곡","농업인의 날","김장하는 날 · 무 수확"]],["12월",["크리스마스","동물병원&펫샵"]],["1월",["불가마찜질방","졸업사진 (하늘반)"]],["2월",["수료 · 졸업식","설날 행사","오리엔테이션"]]];
+document.getElementById('cal').innerHTML=cal.map(([m,l])=>`<div><b>${m}</b><ul>${l.map(x=>`<li>${x}</li>`).join('')}</ul></div>`).join('');
+
+const pics=[["0055","명절"],["0051","떡메치기"],["0052","미스터 펭귄"],["0053","웰컴투 동막골"],["0054","물놀이"],["0056","크리스마스"],["0057","모아의 날 에코피크닉"],["0058","동물교실"],["0059","뮤지컬 관람"],["0096","복고 새마을놀이"],["0098","콩 맷돌놀이"],["009A","동물병원&펫샵"],["0097","Yellow Day"],["009C","스페셜 데이"],["0060","타GO 놀GO 즐기GO"]];
+const sl=document.getElementById('slider');
+sl.innerHTML=pics.map(([f,c])=>`<figure><img src="img/${f}.jpg" alt="${c}" loading="lazy"><figcaption>${c}</figcaption></figure>`).join('');
+const go=d=>sl.scrollBy({left:d*sl.clientWidth*.8,behavior:'smooth'});
+document.getElementById('prev').addEventListener('click',()=>go(-1));
+document.getElementById('next').addEventListener('click',()=>go(1));
+sl.addEventListener('keydown',e=>{if(e.key=='ArrowRight')go(1);if(e.key=='ArrowLeft')go(-1)});
+}
+</script>
+</body>
+</html>
