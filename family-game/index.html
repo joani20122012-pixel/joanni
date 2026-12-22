@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="ko"><head><meta charset="utf-8">
 <title>우리 가족 게임마을</title>
-<meta name="claude:search" content="온 가족이 휴대폰으로 즐기는 한국어 미니게임 모음. 눈덩이를 피해 점프하는 대탈출, 두 손가락으로 번갈아 누르는 달리기, 주문대로 접시를 집는 회전초밥집, 같은 그림 찾기가 있다. 이름을 넣고 순위를 겨루는 귀여운 눈마을 동물 그림의 파티 게임. Family party mini games, runner, tapping race, sushi, memory match.">
+<meta name="claude:search" content="온 가족이 휴대폰으로 즐기는 한국어 미니게임 모음. 눈덩이를 피해 점프하는 대탈출, 두 손가락으로 번갈아 누르는 달리기, 주문대로 접시를 집는 회전초밥집, 같은 그림 찾기가 있다. 이름을 넣고 순위를 겨루는 고슴도치·펭귄·공룡·꽃게가 나오는 눈마을 파티 게임. Family party mini games, runner, tapping race, sushi, memory match.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jua&display=swap">
 <style>
@@ -66,20 +66,14 @@ const fanfare=()=>[523,659,784,1047].forEach((f,i)=>after(()=>beep(f,.25),i*130)
 
 /* ---------- 그림 ---------- */
 const NS='xmlns="http://www.w3.org/2000/svg"',K='stroke="#4a2c2a" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"';
-const ears=[
- `<circle cx="29" cy="27" r="13" fill="#fff"/><circle cx="91" cy="27" r="13" fill="#fff"/>`,
- `<path d="M20 46L24 8L54 26ZM100 46L96 8L66 26Z" fill="#6fa8dc"/>`,
- `<path d="M37 34Q22-8 40-6Q54-4 52 28ZM83 34Q98-8 80-6Q66-4 68 28Z" fill="#ffe9a8"/>`,
- `<path d="M60 24Q48 6 58 4Q62 2 62 12Q72 2 74 10Q74 18 60 24Z" fill="#ff9d5c"/>`];
-const skin=['#fff','#fff','#ffe9a8','#ffd25e'],scarf=['#d8344f','#2f8fb0','#e8743b','#3a9a63'],palName=['곰이','냥이','토야','삐약'];
-function pal(i,sad){return `<svg ${NS} viewBox="0 -10 120 150" width="120" height="150" role="img" aria-label="${palName[i]}"><g ${K}>
-<ellipse cx="44" cy="130" rx="12" ry="7" fill="${skin[i]}"/><ellipse cx="76" cy="130" rx="12" ry="7" fill="${skin[i]}"/>
-<ellipse cx="60" cy="106" rx="30" ry="25" fill="${skin[i]}"/>${ears[i]}<ellipse cx="60" cy="58" rx="47" ry="39" fill="${skin[i]}"/>
-${i===1?'<path d="M20 38Q36 18 60 20Q56 34 44 42Q30 46 20 38ZM100 38Q84 18 60 20Q64 34 76 42Q90 46 100 38Z" fill="#6fa8dc" stroke="none"/>':''}
-<path d="M30 91Q60 104 90 91L92 102Q60 116 28 102Z" fill="${scarf[i]}"/><path d="M72 104L88 101L90 124L76 125Z" fill="${scarf[i]}"/></g>
-<g fill="#4a2c2a"><circle cx="43" cy="58" r="5.5"/><circle cx="77" cy="58" r="5.5"/></g><circle cx="45" cy="56" r="2" fill="#fff"/><circle cx="79" cy="56" r="2" fill="#fff"/>
-<g fill="#ff9fb0"><ellipse cx="30" cy="71" rx="8" ry="5"/><ellipse cx="90" cy="71" rx="8" ry="5"/></g>
-${i===3?`<path d="M50 66L70 66L60 78Z" fill="#ff9d5c" ${K}/>`:sad?`<path d="M51 78Q60 67 69 78" fill="none" ${K}/>`:`<path d="M49 67Q55 77 60 69Q65 77 71 67" fill="none" ${K}/>`}</svg>`}
+const palName=['밤톨이','퐁이','두리','꼬게'];
+const face=(l,r,y,sad,my)=>`<g fill="#4a2c2a"><ellipse cx="${l}" cy="${y}" rx="5" ry="6.5"/><ellipse cx="${r}" cy="${y}" rx="5" ry="6.5"/></g><g fill="#fff"><circle cx="${l+2}" cy="${y-3}" r="2"/><circle cx="${r+2}" cy="${y-3}" r="2"/></g><path d="${sad?`M52 ${my+7}Q60 ${my-3} 68 ${my+7}`:`M50 ${my}Q60 ${my+13} 70 ${my}Z`}" fill="${sad?'none':'#b8354a'}" ${K}/>`;
+const bodies=[
+ sad=>`<g ${K}><ellipse cx="42" cy="131" rx="13" ry="7" fill="#c98a55"/><ellipse cx="78" cy="131" rx="13" ry="7" fill="#c98a55"/><path d="M60 2L70 14L84 7L89 22L104 22L103 38L116 46L108 60L118 74L107 84L112 100L98 105L95 120L78 122L60 130L42 122L25 120L22 105L8 100L13 84L2 74L12 60L4 46L17 38L16 22L31 22L36 7L50 14Z" fill="#8a5636"/><path d="M60 44Q96 34 97 74Q96 122 60 122Q24 122 23 74Q24 34 60 44Z" fill="#f7d9ae"/><ellipse cx="60" cy="78" rx="8" ry="6" fill="#4a2c2a"/><path d="M34 106q8 8 14 0M72 106q6 8 14 0" fill="none"/></g>${face(42,78,68,sad,90)}`,
+ sad=>`<g ${K}><path d="M34 128L26 137H52L48 126ZM72 126L68 137H94L86 128Z" fill="#ffa53d"/><path d="M60 6Q102 8 100 76Q104 130 60 131Q16 130 20 76Q18 8 60 6Z" fill="#6a55b0"/><path d="M20 70Q-2 88 8 108Q20 104 24 92ZM100 70Q122 88 112 108Q100 104 96 92Z" fill="#54429a"/><path d="M60 46Q68 30 84 38Q96 52 88 84Q88 124 60 124Q32 124 32 84Q24 52 36 38Q52 30 60 46Z" fill="#efe9ff"/><path d="M60 6Q52-8 42-5M60 6Q62-10 74-7" fill="none"/></g>${face(44,76,58,sad,82)}<path d="M50 66H70L60 77Z" fill="#ffa53d" ${K}/>`,
+ sad=>`<g ${K}><path d="M92 112Q120 116 116 88Q108 98 94 92Z" fill="#4fae72"/><path d="M34 118h20v18h-20ZM66 118h20v18h-20Z" fill="#4fae72"/><path d="M44 14L52-6L60 10L70-6L76 14Z" fill="#ff8c5a"/><path d="M22 44Q24 10 60 10Q96 10 98 44Q108 62 92 76Q98 126 60 126Q22 126 28 76Q12 62 22 44Z" fill="#63c487"/><path d="M42 86Q60 78 78 86Q82 120 60 120Q38 120 42 86Z" fill="#dff5c8"/><path d="M44 98H76M44 109H76M26 88Q18 94 24 102M94 88Q102 94 96 102" fill="none"/></g>${face(42,78,40,sad,60)}<g fill="#4a2c2a"><circle cx="55" cy="51" r="2"/><circle cx="65" cy="51" r="2"/></g>`,
+ sad=>`<g ${K}><path d="M26 112L12 128M38 120L30 136M94 112L108 128M82 120L90 136M44 56V30M76 56V30M24 84L14 62M96 84L106 62" fill="none" stroke-width="6"/><path d="M14 64Q-8 52 4 26L14 40L24 24Q36 50 14 64ZM106 64Q128 52 116 26L106 40L96 24Q84 50 106 64Z" fill="#f0503c"/><path d="M60 50Q110 50 108 88Q100 126 60 126Q20 126 12 88Q10 50 60 50Z" fill="#f0503c"/><path d="M26 106Q60 126 94 106Q82 126 60 126Q38 126 26 106Z" fill="#ffc9a3"/><circle cx="44" cy="26" r="13" fill="#fff"/><circle cx="76" cy="26" r="13" fill="#fff"/></g>${face(44,76,27,sad,84)}<g fill="#ffb09c"><circle cx="32" cy="84" r="6"/><circle cx="88" cy="84" r="6"/></g>`];
+function pal(i,sad){return `<svg ${NS} viewBox="-4 -10 128 150" width="128" height="150" role="img" aria-label="${palName[i]}">${bodies[i](sad)}</svg>`}
 const rice='<path d="M14 62Q14 44 32 44H70Q88 44 88 62Q88 78 70 78H32Q14 78 14 62Z" fill="#fff"/>';
 const foods=[
  ['연어',rice+'<path d="M10 52Q22 24 54 26Q86 28 92 52Q70 44 50 48Q28 46 10 52Z" fill="#ff8f5a"/><path d="M34 32L42 45M54 27L62 45M72 32L79 46" stroke="#ffd9c2" stroke-width="4"/>'],
@@ -98,7 +92,7 @@ ${[[3,250,176,.76],[0,320,150,.96],[1,412,152,.96],[2,512,174,.78]].map(([i,x,y,
 
 /* ---------- 게임 목록 ---------- */
 const GAMES=[
- {id:'escape',n:'치이카와 대탈출',s:'눈덩이를 피해 점프!',c:'#ffc9d6',p:()=>pal(0),how:'화면을 톡 누르면 점프해요. 공중에서 한 번 더 누르면 2단 점프! 세 번 부딪히면 눈덩이에 잡혀요. 별 5개를 모으면 눈덩이가 한 칸 멀어져요.',u:'m',hi:true,go:escape},
+ {id:'escape',n:'눈덩이 대탈출',s:'눈덩이를 피해 점프!',c:'#ffc9d6',p:()=>pal(0),how:'화면을 톡 누르면 점프해요. 공중에서 한 번 더 누르면 2단 점프! 세 번 부딪히면 눈덩이에 잡혀요. 별 5개를 모으면 눈덩이가 한 칸 멀어져요.',u:'m',hi:true,go:escape},
  {id:'run',n:'손가락 달리기',s:'두 손가락으로 100m',c:'#ffe9a8',p:()=>pal(2),how:'왼발과 오른발을 번갈아 빠르게 눌러요. 같은 발을 두 번 누르면 앞으로 못 가요.',u:'초',go:()=>run(1)},
  {id:'sushi',n:'회전초밥집',s:'주문대로 접시 집기',c:'#bfe6f5',p:()=>food(0),how:'손님이 주문한 음식을 레일에서 골라 눌러요. 60초 동안 많이 대접해요. 틀리면 5점이 깎여요.',u:'점',hi:true,go:sushi},
  {id:'mem',n:'같은 그림 찾기',s:'8쌍을 빨리 찾기',c:'#d6f0d2',p:()=>food(4),how:'카드를 두 장씩 뒤집어 같은 그림을 찾아요. 8쌍을 모두 찾으면 끝!',u:'초',go:memory}];
@@ -138,7 +132,7 @@ const frame=(mid,body)=>{scrollTo(0,0);app.innerHTML=`<div id="game" style="heig
 function countdown(box,f){const c=document.createElement('div');c.className='count';box.append(c);[3,2,1].forEach((n,i)=>after(()=>{c.textContent=n;beep(440)},i*700));after(()=>{c.remove();beep(880,.3);f()},2100)}
 
 /* ---------- 1. 대탈출 ---------- */
-const spr=[0,1,2].map(i=>{const m=new Image();m.src='data:image/svg+xml,'+encodeURIComponent(pal(i));return m});
+const spr=[0,1,2,3].map(i=>{const m=new Image();m.src='data:image/svg+xml,'+encodeURIComponent(pal(i));return m});
 let E;
 function escape(){frame('0m','<div class="stage" id="st"><canvas id="cv"></canvas></div>');
  const cv=$('#cv'),x=cv.getContext('2d');let W,H;
@@ -157,7 +151,7 @@ function escape(){frame('0m','<div class="stage" id="st"><canvas id="cv"></canva
   for(const s of E.st){x.fillStyle='#ffd25e';x.beginPath();for(let i=0;i<10;i++){const a=i*Math.PI/5-Math.PI/2,r=i%2?8:17;x.lineTo(s.x+Math.cos(a)*r,G-s.h+Math.sin(a)*r)}x.closePath();x.fill();x.stroke()}
   const bx=E.ball-20,R=62;x.save();x.translate(bx,G-R+4);x.rotate(E.d/R);x.fillStyle='#fff';x.beginPath();x.arc(0,0,R,0,7);x.fill();x.stroke();x.fillStyle='#c9e4f2';for(const [a,b,r] of [[-20,-24,11],[26,8,14],[-14,28,9]]){x.beginPath();x.arc(a,b,r,0,7);x.fill()}x.restore();
   x.fillStyle='rgba(74,44,42,.16)';x.beginPath();x.ellipse(hx(),G+3,26,6,0,0,7);x.fill();
-  if(!(E.inv>0&&Math.floor(E.inv*12)%2)){x.save();x.translate(hx(),G-E.y);x.rotate(E.on&&!E.y?Math.sin(E.t*18)*.07:E.v/5000);if(spr[S.who%3].complete)x.drawImage(spr[S.who%3],-32,-76,64,80);x.restore()}
+  if(!(E.inv>0&&Math.floor(E.inv*12)%2)){x.save();x.translate(hx(),G-E.y);x.rotate(E.on&&!E.y?Math.sin(E.t*18)*.07:E.v/5000);if(spr[S.who%4].complete)x.drawImage(spr[S.who%4],-34,-76,68,80);x.restore()}
   x.fillStyle='#4a2c2a';x.font='20px Jua,sans-serif';x.fillText('별 '+E.stars%5+' / 5',16,30);x.fillText('눈덩이까지 '+(3-E.hit)+'칸',16,58)}
  size();countdown($('#st'),()=>E.on=true);
  loop(dt=>{if(E.on){E.t+=dt;E.sp=Math.min(470,E.sp+dt*5);const m=E.sp*dt;E.d+=m;E.v-=1700*dt;E.y+=E.v*dt;if(E.y<=0){E.y=0;E.v=0;E.j=0}E.inv-=dt;E.next-=dt;
