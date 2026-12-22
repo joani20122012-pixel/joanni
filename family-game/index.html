@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8">
+<title>우리 가족 게임마을</title>
+<meta name="claude:search" content="온 가족이 휴대폰으로 즐기는 한국어 미니게임 모음. 눈덩이를 피해 점프하는 대탈출, 두 손가락으로 번갈아 누르는 달리기, 주문대로 접시를 집는 회전초밥집, 같은 그림 찾기가 있다. 이름을 넣고 순위를 겨루는 귀여운 눈마을 동물 그림의 파티 게임. Family party mini games, runner, tapping race, sushi, memory match.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jua&display=swap">
+<style>
+:root{color-scheme:light;--sky:#8fd6f5;--ink:#4a2c2a;--red:#d8344f;--sun:#ffd25e;--snow:#fff}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--sky);color:var(--ink);font:17px/1.5 Jua,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;overflow-x:clip;-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent}
+h1,h2,h3,p{margin:0}h1{font-size:clamp(34px,9vw,52px);line-height:1.05;font-weight:400}h2{font-size:32px;line-height:1.1;font-weight:400}h3{font-size:22px;font-weight:400}
+button,input{font:inherit;color:inherit}
+button{min-height:48px;padding:8px 18px;border:3px solid var(--ink);border-radius:18px;background:var(--snow);box-shadow:0 4px 0 var(--ink);cursor:pointer;touch-action:manipulation}
+button:active{transform:translateY(3px);box-shadow:0 1px 0 var(--ink)}
+button:focus-visible,input:focus-visible{outline:4px solid #1d62c9;outline-offset:2px}
+.red{background:var(--red);color:#fff}.on{background:var(--sun)}
+input{min-height:48px;width:100%;padding:8px 14px;border:3px solid var(--ink);border-radius:16px;background:#fff;-webkit-user-select:text;user-select:text}
+.wrap{width:min(100%,820px);margin:auto;padding:16px}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}.mid{justify-content:center;text-align:center}
+.hero{text-align:center;padding-top:26px;overflow:hidden}.hero svg.land{display:block;width:100%;min-width:640px;margin-left:50%;transform:translateX(-50%);margin-top:6px}
+.snow{background:var(--snow);min-height:50%}
+.games{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.games button{padding:0 0 12px;overflow:hidden;line-height:1.25}.games b{font-weight:400;font-size:20px;display:block;padding:8px 6px 0}.games small{font-size:14px;padding:0 6px;display:block}
+.pic{height:112px;display:grid;place-items:center}.pic svg{height:96px}
+.sec{margin-top:28px}.sec h3{margin-bottom:10px}
+.rank{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px 22px}.rank p{display:flex;justify-content:space-between;gap:8px;border-bottom:2px dashed #e3cfc6;padding:6px 0}
+.card{background:var(--snow);border:4px solid var(--ink);border-radius:26px;padding:22px 18px;text-align:center;display:grid;gap:16px;justify-items:center}
+.card>svg{height:130px}.big{font-size:46px;line-height:1.1;color:var(--red)}
+#game{height:100%;display:flex;flex-direction:column}
+.bar{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:10px 12px;font-size:19px}
+.bar button{min-height:44px;padding:4px 14px}
+.stage{flex:1;position:relative;min-height:0;touch-action:none;overflow:hidden}
+canvas{position:absolute;inset:0;width:100%;height:100%}
+.half{flex:1;display:flex;flex-direction:column;min-height:0;padding:8px 12px}.flip{transform:rotate(180deg);background:#ffd9df}
+.track{flex:1;position:relative;min-height:84px;border-bottom:6px dashed #fff}
+.track div{position:absolute;bottom:0;left:0;width:70px}.track svg{height:78px;display:block}.track b{position:absolute;right:0;top:4px;font-size:22px;font-weight:400}
+.pads{display:grid;grid-template-columns:1fr 1fr;gap:12px;padding:12px 0;flex:1.2;max-height:230px}.pads button{font-size:26px;touch-action:none;height:100%}
+.pads .l{background:var(--red);color:#fff}.pads .r{background:var(--sun)}
+.count{position:absolute;inset:0;display:grid;place-items:center;font-size:110px;color:var(--red);pointer-events:none;z-index:3;-webkit-text-stroke:3px #fff}
+.order{display:flex;gap:10px;justify-content:center;align-items:center;padding:8px 12px}.order>svg{height:120px;flex:none}.want{display:flex;gap:6px;background:#fff;border:3px solid var(--ink);border-radius:20px;padding:10px}.want svg{width:58px;height:58px}.want .ok{opacity:.22}
+.belt{position:relative;height:150px;background:#b9793f;border-block:5px solid var(--ink);overflow:hidden;touch-action:none}
+.belt button{position:absolute;top:18px;left:0;width:100px;height:104px;border-radius:50%;padding:6px;touch-action:none}.belt button:active{box-shadow:none}
+.belt svg{width:100%;height:100%;pointer-events:none}
+.say{text-align:center;font-size:22px;min-height:40px;padding:6px}
+.mem{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:9px;width:min(94vw,62vh,560px);margin:auto}
+.mem button{aspect-ratio:1/1.12;padding:5px;background:var(--red);min-height:0}.mem svg{width:100%;height:100%;display:none}.mem .up{background:#fff}.mem .up svg{display:block}.mem .done{background:var(--sun)}
+@media(max-width:420px){.rank{grid-template-columns:minmax(0,1fr)}.want svg{width:48px;height:48px}.order>svg{height:96px}}
+@media(prefers-reduced-motion:reduce){button:active{transform:none}}
+</style></head><body><div id="app"></div>
+<script>
+const $=s=>document.querySelector(s),app=$('#app'),rnd=n=>Math.floor(Math.random()*n),pick=a=>a[rnd(a.length)];
+const shuffle=a=>{a=a.slice();for(let i=a.length;i>1;){let j=rnd(i--);[a[i],a[j]]=[a[j],a[i]]}return a};
+const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+
+/* ---------- 저장: 이 휴대폰의 브라우저에만 남아요 ---------- */
+let S={people:['아빠','엄마','나'],who:2,rec:{},mute:false};
+try{const d=JSON.parse(localStorage.getItem('family-game-1'));if(d&&Array.isArray(d.people)&&d.people.length)S={...S,...d}}catch{}
+const save=()=>{try{localStorage.setItem('family-game-1',JSON.stringify(S))}catch{}};
+
+/* ---------- 소리 ---------- */
+let ac;
+function beep(f=660,d=.13,type='triangle'){if(S.mute)return;try{ac??=new(window.AudioContext||window.webkitAudioContext)();if(ac.state==='suspended')ac.resume();
+ const o=ac.createOscillator(),g=ac.createGain(),t=ac.currentTime;o.type=type;o.frequency.value=f;g.gain.setValueAtTime(.16,t);g.gain.exponentialRampToValueAtTime(.001,t+d);o.connect(g).connect(ac.destination);o.start();o.stop(t+d)}catch{}}
+const fanfare=()=>[523,659,784,1047].forEach((f,i)=>after(()=>beep(f,.25),i*130));
+
+/* ---------- 그림 ---------- */
+const NS='xmlns="http://www.w3.org/2000/svg"',K='stroke="#4a2c2a" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"';
+const ears=[
+ `<circle cx="29" cy="27" r="13" fill="#fff"/><circle cx="91" cy="27" r="13" fill="#fff"/>`,
+ `<path d="M20 46L24 8L54 26ZM100 46L96 8L66 26Z" fill="#6fa8dc"/>`,
+ `<path d="M37 34Q22-8 40-6Q54-4 52 28ZM83 34Q98-8 80-6Q66-4 68 28Z" fill="#ffe9a8"/>`,
+ `<path d="M60 24Q48 6 58 4Q62 2 62 12Q72 2 74 10Q74 18 60 24Z" fill="#ff9d5c"/>`];
+const skin=['#fff','#fff','#ffe9a8','#ffd25e'],scarf=['#d8344f','#2f8fb0','#e8743b','#3a9a63'],palName=['곰이','냥이','토야','삐약'];
+function pal(i,sad){return `<svg ${NS} viewBox="0 -10 120 150" width="120" height="150" role="img" aria-label="${palName[i]}"><g ${K}>
+<ellipse cx="44" cy="130" rx="12" ry="7" fill="${skin[i]}"/><ellipse cx="76" cy="130" rx="12" ry="7" fill="${skin[i]}"/>
+<ellipse cx="60" cy="106" rx="30" ry="25" fill="${skin[i]}"/>${ears[i]}<ellipse cx="60" cy="58" rx="47" ry="39" fill="${skin[i]}"/>
+${i===1?'<path d="M20 38Q36 18 60 20Q56 34 44 42Q30 46 20 38ZM100 38Q84 18 60 20Q64 34 76 42Q90 46 100 38Z" fill="#6fa8dc" stroke="none"/>':''}
+<path d="M30 91Q60 104 90 91L92 102Q60 116 28 102Z" fill="${scarf[i]}"/><path d="M72 104L88 101L90 124L76 125Z" fill="${scarf[i]}"/></g>
+<g fill="#4a2c2a"><circle cx="43" cy="58" r="5.5"/><circle cx="77" cy="58" r="5.5"/></g><circle cx="45" cy="56" r="2" fill="#fff"/><circle cx="79" cy="56" r="2" fill="#fff"/>
+<g fill="#ff9fb0"><ellipse cx="30" cy="71" rx="8" ry="5"/><ellipse cx="90" cy="71" rx="8" ry="5"/></g>
+${i===3?`<path d="M50 66L70 66L60 78Z" fill="#ff9d5c" ${K}/>`:sad?`<path d="M51 78Q60 67 69 78" fill="none" ${K}/>`:`<path d="M49 67Q55 77 60 69Q65 77 71 67" fill="none" ${K}/>`}</svg>`}
+const rice='<path d="M14 62Q14 44 32 44H70Q88 44 88 62Q88 78 70 78H32Q14 78 14 62Z" fill="#fff"/>';
+const foods=[
+ ['연어',rice+'<path d="M10 52Q22 24 54 26Q86 28 92 52Q70 44 50 48Q28 46 10 52Z" fill="#ff8f5a"/><path d="M34 32L42 45M54 27L62 45M72 32L79 46" stroke="#ffd9c2" stroke-width="4"/>'],
+ ['계란',rice+'<rect x="12" y="28" width="76" height="24" rx="7" fill="#ffd84d"/><rect x="42" y="26" width="15" height="53" fill="#24483a"/>'],
+ ['김밥','<circle cx="50" cy="52" r="37" fill="#24483a"/><circle cx="50" cy="52" r="28" fill="#fff"/><circle cx="43" cy="46" r="9" fill="#ff8f5a"/><circle cx="59" cy="49" r="8" fill="#ffd84d"/><circle cx="49" cy="62" r="8" fill="#5fb865"/>'],
+ ['새우','<path d="M84 34Q46 10 22 42Q8 68 34 82Q28 64 42 56Q58 46 78 56Z" fill="#ff7f6e"/><path d="M80 34L98 22L94 42L98 58L78 54Z" fill="#e0483e"/><path d="M40 28L50 48M25 45L41 56M60 26L64 49" stroke="#fff" stroke-width="4"/>'],
+ ['케이크','<path d="M12 48L82 30L90 48V80H12Z" fill="#fff3d6"/><path d="M12 62H90V70H12Z" fill="#ff9fb0"/><path d="M12 48L82 30L90 48Z" fill="#fff"/><path d="M50 34Q36 16 52 12Q70 14 60 34Z" fill="#d8344f"/>'],
+ ['주먹밥','<path d="M50 14Q60 14 86 62Q94 82 74 82H26Q6 82 14 62Q40 14 50 14Z" fill="#fff"/><path d="M34 56H66V82H34Z" fill="#24483a"/>']];
+const food=i=>`<svg ${NS} viewBox="0 0 104 96" role="img" aria-label="${foods[i][0]}"><g ${K}>${foods[i][1]}</g></svg>`;
+const tree=(x,y,s)=>`<g transform="translate(${x} ${y}) scale(${s})"><path d="M-7 0h14v16h-14Z" fill="#8a5636"/><path d="M0-112L-30-66H-18L-42-34H-26L-52 2H52L26-34H42L18-66H30Z" fill="#2f8a5b"/><path d="M0-112L30-66H18L42-34H26L52 2H8Q22-50 0-112Z" fill="#236f49"/><path d="M0-112L-30-66Q-14-74 0-66T30-66Z" fill="#fff"/></g>`;
+const land=()=>`<svg class="land" viewBox="0 0 820 300" aria-hidden="true"><circle cx="664" cy="58" r="36" fill="#ffe27a"/><path d="M0 172Q120 60 250 150Q380 40 520 150Q660 70 820 168V300H0Z" fill="#c9ecfa"/><path d="M0 220Q200 140 420 206Q640 150 820 212V300H0Z" fill="#fff"/>
+${tree(150,214,.9)}${tree(690,222,1.05)}<g ${K}><path d="M206 148h100v76H206Z" fill="#ffe3b5"/><path d="M190 154L256 92L322 154Z" fill="#d8344f"/><path d="M242 224v-34q14-18 28 0v34Z" fill="#8a5636"/><path d="M216 166h18v18h-18ZM280 166h18v18h-18Z" fill="#ffd25e"/></g>
+<path d="M182 156Q196 134 222 126L256 90L292 126Q316 136 330 156Q312 164 300 150Q286 164 272 148Q256 164 240 148Q224 164 210 150Q196 164 182 156Z" fill="#fff" ${K}/>
+<g fill="#cfe6f0"><ellipse cx="374" cy="282" rx="42" ry="8"/><ellipse cx="466" cy="284" rx="42" ry="8"/><ellipse cx="556" cy="278" rx="38" ry="8"/><ellipse cx="292" cy="278" rx="38" ry="8"/></g>
+${[[3,250,176,.76],[0,320,150,.96],[1,412,152,.96],[2,512,174,.78]].map(([i,x,y,s])=>`<g transform="translate(${x} ${y}) scale(${s})">${pal(i)}</g>`).join('')}</svg>`;
+
+/* ---------- 게임 목록 ---------- */
+const GAMES=[
+ {id:'escape',n:'치이카와 대탈출',s:'눈덩이를 피해 점프!',c:'#ffc9d6',p:()=>pal(0),how:'화면을 톡 누르면 점프해요. 공중에서 한 번 더 누르면 2단 점프! 세 번 부딪히면 눈덩이에 잡혀요. 별 5개를 모으면 눈덩이가 한 칸 멀어져요.',u:'m',hi:true,go:escape},
+ {id:'run',n:'손가락 달리기',s:'두 손가락으로 100m',c:'#ffe9a8',p:()=>pal(2),how:'왼발과 오른발을 번갈아 빠르게 눌러요. 같은 발을 두 번 누르면 앞으로 못 가요.',u:'초',go:()=>run(1)},
+ {id:'sushi',n:'회전초밥집',s:'주문대로 접시 집기',c:'#bfe6f5',p:()=>food(0),how:'손님이 주문한 음식을 레일에서 골라 눌러요. 60초 동안 많이 대접해요. 틀리면 5점이 깎여요.',u:'점',hi:true,go:sushi},
+ {id:'mem',n:'같은 그림 찾기',s:'8쌍을 빨리 찾기',c:'#d6f0d2',p:()=>food(4),how:'카드를 두 장씩 뒤집어 같은 그림을 찾아요. 8쌍을 모두 찾으면 끝!',u:'초',go:memory}];
+let raf,timers=[],cur=0,onKey=null;
+const after=(f,t)=>timers.push(setTimeout(f,t));
+function stop(){cancelAnimationFrame(raf);timers.forEach(clearTimeout);timers=[];onKey=null}
+function loop(f){let last=performance.now();const step=t=>{const dt=Math.max(0,Math.min(.05,(t-last)/1000));last=t;if(f(dt)!==false)raf=requestAnimationFrame(step)};raf=requestAnimationFrame(step)}
+addEventListener('keydown',e=>{if(onKey&&!e.repeat)onKey(e)});
+const top3=g=>Object.entries(S.rec[g.id]||{}).filter(([p])=>S.people.includes(p)).sort((a,b)=>g.hi?b[1]-a[1]:a[1]-b[1]);
+const chips=()=>`<div class="row mid">${S.people.map((p,i)=>`<button class="${i===S.who?'on':''}" aria-pressed="${i===S.who}" data-who="${i}">${esc(p)}</button>`).join('')}</div>`;
+function bindChips(again){app.querySelectorAll('[data-who]').forEach(b=>b.onclick=()=>{S.who=+b.dataset.who;save();beep();again()})}
+
+function home(){stop();
+ app.innerHTML=`<div class="hero"><h1>우리 가족 게임마을</h1>${land()}</div><div class="snow"><div class="wrap">
+ <div class="games">${GAMES.map((g,i)=>`<button data-g="${i}"><span class="pic" style="background:${g.c}">${g.p()}</span><b>${g.n}</b><small>${g.s}</small></button>`).join('')}</div>
+ <div class="sec"><h3>우리 집 1등</h3><div class="rank">${GAMES.map(g=>{const t=top3(g)[0];return `<p><span>${g.n}</span><span>${t?esc(t[0])+' '+t[1]+g.u:'아직 없어요'}</span></p>`}).join('')}</div></div>
+ <div class="sec"><h3>누가 할까요?</h3>${chips()}</div>
+ <form class="sec row" id="add"><div style="flex:1"><input id="nick" maxlength="8" placeholder="가족 이름 추가" aria-label="가족 이름 추가" autocomplete="off"></div><button>추가</button><button type="button" id="del">빼기</button></form>
+ <div class="sec row mid"><button id="snd">${S.mute?'소리 켜기':'소리 끄기'}</button></div></div></div>`;
+ app.querySelectorAll('[data-g]').forEach(b=>b.onclick=()=>{beep();intro(+b.dataset.g)});bindChips(home);
+ $('#add').onsubmit=e=>{e.preventDefault();const n=$('#nick').value.trim();if(!n)return;if(!S.people.includes(n)){if(S.people.length>=10)return;S.people.push(n)}S.who=S.people.indexOf(n);save();home()};
+ $('#del').onclick=()=>{if(S.people.length>1){S.people.splice(S.who,1);S.who=0;save();home()}};
+ $('#snd').onclick=()=>{S.mute=!S.mute;save();home()}}
+function intro(i){stop();cur=i;const g=GAMES[i];scrollTo(0,0);
+ app.innerHTML=`<div class="wrap"><div class="card">${g.p()}<h2>${g.n}</h2><p>${g.how}</p><h3>누가 할까요?</h3>${chips()}
+ <div class="row mid"><button class="red" id="go">시작!</button>${g.id==='run'?'<button class="on" id="two">둘이 대결</button>':''}<button id="back">마을로</button></div></div></div>`;
+ bindChips(()=>intro(i));$('#go').onclick=()=>{beep();stop();g.go()};$('#back').onclick=home;if($('#two'))$('#two').onclick=()=>{beep();stop();run(2)}}
+function finish(v,title){stop();const g=GAMES[cur],me=S.people[S.who],r=S.rec[g.id]??={},old=r[me],best=old===undefined||(g.hi?v>old:v<old);
+ if(best)r[me]=v;save();fanfare();
+ app.innerHTML=`<div class="wrap"><div class="card">${pal(cur)}<h2>${title}</h2><div class="big">${v}${g.u}</div><p>${best?esc(me)+' 최고 기록!':esc(me)+' 최고 기록은 '+old+g.u}</p>
+ <div style="width:min(100%,320px)" class="rank1">${top3(g).map(([p,x],i)=>`<p class="row" style="justify-content:space-between"><span>${i+1}등 ${esc(p)}</span><span>${x}${g.u}</span></p>`).join('')}</div>
+ <h3>다음은 누구?</h3>${chips()}${ends()}</div></div>`;bindEnds();
+ app.querySelectorAll('[data-who]').forEach(b=>b.onclick=()=>{S.who=+b.dataset.who;save();intro(cur)})}
+const ends=()=>`<div class="row mid"><button class="red" id="again">한 번 더</button><button id="back">마을로</button></div>`;
+function bindEnds(two){$('#again').onclick=()=>{stop();two?run(2):GAMES[cur].go()};$('#back').onclick=home}
+const frame=(mid,body)=>{scrollTo(0,0);app.innerHTML=`<div id="game" style="height:100dvh"><div class="bar"><button id="quit">나가기</button><span>${esc(S.people[S.who])}</span><span id="info">${mid}</span></div>${body}</div>`;$('#quit').onclick=home};
+function countdown(box,f){const c=document.createElement('div');c.className='count';box.append(c);[3,2,1].forEach((n,i)=>after(()=>{c.textContent=n;beep(440)},i*700));after(()=>{c.remove();beep(880,.3);f()},2100)}
+
+/* ---------- 1. 대탈출 ---------- */
+const spr=[0,1,2].map(i=>{const m=new Image();m.src='data:image/svg+xml,'+encodeURIComponent(pal(i));return m});
+let E;
+function escape(){frame('0m','<div class="stage" id="st"><canvas id="cv"></canvas></div>');
+ const cv=$('#cv'),x=cv.getContext('2d');let W,H;
+ E={y:0,v:0,j:0,d:0,sp:230,ob:[],st:[],next:1.4,hit:0,inv:0,stars:0,on:false,t:0,ball:0};
+ const size=()=>{const r=Math.min(2,devicePixelRatio||1);W=cv.clientWidth;H=cv.clientHeight;cv.width=W*r;cv.height=H*r;x.setTransform(r,0,0,r,0,0)};
+ const jump=()=>{if(!E.on||E.j>1)return;E.v=E.j?560:640;E.j++;beep(E.j>1?760:560,.1)};
+ $('#st').onpointerdown=e=>{e.preventDefault();jump()};onKey=e=>{if(['Space','ArrowUp'].includes(e.code)&&e.target.tagName!=='BUTTON'){e.preventDefault();jump()}};
+ const hx=()=>Math.max(150,W*.4);
+ function draw(){if(cv.clientWidth!==W||cv.clientHeight!==H)size();const G=H*.76;
+  const g=x.createLinearGradient(0,0,0,G);g.addColorStop(0,'#ff9fb5');g.addColorStop(1,'#ffe3c2');x.fillStyle=g;x.fillRect(0,0,W,H);
+  x.fillStyle='#fff2b8';x.beginPath();x.arc(W*.78,H*.22,34,0,7);x.fill();
+  for(const [k,c,h,w] of [[.12,'#d9b8dd',.3,300],[.3,'#b9cdee',.17,220]]){x.fillStyle=c;let o=-(E.d*k%w);for(;o<W+w;o+=w){x.beginPath();x.moveTo(o,G);x.quadraticCurveTo(o+w/2,G-H*h*2,o+w,G);x.fill()}}
+  x.fillStyle='#fff';x.fillRect(0,G,W,H-G);x.fillStyle='#d8ecf6';for(let o=-(E.d%160);o<W;o+=160){x.beginPath();x.ellipse(o+50,G+34,34,5,0,0,7);x.ellipse(o+130,G+72,26,4,0,0,7);x.fill()}
+  x.lineWidth=4;x.strokeStyle='#4a2c2a';x.lineJoin='round';
+  for(const o of E.ob){x.fillStyle=o.log?'#a96b3f':'#7f8fa8';x.beginPath();if(o.log)x.roundRect(o.x-22,G-o.h,44,o.h+2,9);else{x.moveTo(o.x-24,G+2);x.quadraticCurveTo(o.x-20,G-o.h,o.x,G-o.h);x.quadraticCurveTo(o.x+22,G-o.h,o.x+24,G+2);x.closePath()}x.fill();x.stroke();x.fillStyle='#fff';x.beginPath();x.ellipse(o.x,G-o.h+2,18,6,0,0,7);x.fill()}
+  for(const s of E.st){x.fillStyle='#ffd25e';x.beginPath();for(let i=0;i<10;i++){const a=i*Math.PI/5-Math.PI/2,r=i%2?8:17;x.lineTo(s.x+Math.cos(a)*r,G-s.h+Math.sin(a)*r)}x.closePath();x.fill();x.stroke()}
+  const bx=E.ball-20,R=62;x.save();x.translate(bx,G-R+4);x.rotate(E.d/R);x.fillStyle='#fff';x.beginPath();x.arc(0,0,R,0,7);x.fill();x.stroke();x.fillStyle='#c9e4f2';for(const [a,b,r] of [[-20,-24,11],[26,8,14],[-14,28,9]]){x.beginPath();x.arc(a,b,r,0,7);x.fill()}x.restore();
+  x.fillStyle='rgba(74,44,42,.16)';x.beginPath();x.ellipse(hx(),G+3,26,6,0,0,7);x.fill();
+  if(!(E.inv>0&&Math.floor(E.inv*12)%2)){x.save();x.translate(hx(),G-E.y);x.rotate(E.on&&!E.y?Math.sin(E.t*18)*.07:E.v/5000);if(spr[S.who%3].complete)x.drawImage(spr[S.who%3],-32,-76,64,80);x.restore()}
+  x.fillStyle='#4a2c2a';x.font='20px Jua,sans-serif';x.fillText('별 '+E.stars%5+' / 5',16,30);x.fillText('눈덩이까지 '+(3-E.hit)+'칸',16,58)}
+ size();countdown($('#st'),()=>E.on=true);
+ loop(dt=>{if(E.on){E.t+=dt;E.sp=Math.min(470,E.sp+dt*5);const m=E.sp*dt;E.d+=m;E.v-=1700*dt;E.y+=E.v*dt;if(E.y<=0){E.y=0;E.v=0;E.j=0}E.inv-=dt;E.next-=dt;
+   if(E.next<=0){const o={x:W+40,h:28+rnd(20),log:rnd(2)};E.ob.push(o);E.st.push({x:o.x+(rnd(2)?0:130),h:rnd(2)?120:60});if(E.st.at(-1).x===o.x)E.st.at(-1).h=130;E.next=1.15+Math.random()*.9}
+   for(const a of [E.ob,E.st])a.forEach(o=>o.x-=m);E.ob=E.ob.filter(o=>o.x>-60);
+   for(const o of E.ob)if(E.inv<=0&&Math.abs(o.x-hx())<36&&E.y<o.h-8){E.hit++;E.inv=1.3;beep(150,.3,'square')}
+   E.st=E.st.filter(s=>{if(Math.abs(s.x-hx())<38&&Math.abs(s.h-E.y-38)<52){E.stars++;beep(990,.1);if(E.stars%5===0&&E.hit){E.hit--;beep(1300,.2)}return false}return s.x>-40});
+   $('#info').textContent=Math.floor(E.d/40)+'m'}
+  E.ball+=((hx()-20)*E.hit/3-E.ball)*Math.min(1,dt*4);draw();
+  if(E.hit>=3){finish(Math.floor(E.d/40),'눈덩이에 잡혔다!');return false}})}
+
+/* ---------- 2. 손가락 달리기 ---------- */
+let R;
+function run(n){cur=1;frame('100m',(n===2?half(1):'')+half(0));
+ function half(i){return `<div class="half ${i?'flip':''}" id="h${i}"><div class="track"><div>${pal(i?1:2)}</div><b>0m</b></div><div class="pads"><button class="l">왼발</button><button class="r">오른발</button></div></div>`}
+ R={pos:[0,0],last:[-1,-1],on:false,t0:0};
+ const tap=(i,f)=>{if(!R.on||i>=n)return;if(R.last[i]===f){beep(160,.06);return}R.last[i]=f;R.pos[i]=Math.min(100,R.pos[i]+2);beep(f?620:520,.05);
+  const h=$('#h'+i),d=h.querySelector('.track div');d.style.left=`calc(${R.pos[i]}% - ${R.pos[i]*.7}px)`;d.style.transform=`rotate(${f?6:-6}deg)`;h.querySelector('b').textContent=R.pos[i]+'m';
+  if(R.pos[i]>=100){R.on=false;const s=+((performance.now()-R.t0)/1000).toFixed(2);if(n===1)finish(s,'골인!');else{stop();fanfare();app.innerHTML=`<div class="wrap"><div class="card">${pal(i?1:2)}<h2>${i?'위쪽':'아래쪽'} 선수 승리!</h2><div class="big">${s}초</div><p>상대는 ${R.pos[1-i]}m까지 달렸어요.</p>${ends()}</div></div>`;bindEnds(true)}}};
+ for(let i=0;i<n;i++)$('#h'+i).querySelectorAll('.pads button').forEach((b,f)=>{b.onpointerdown=e=>{e.preventDefault();tap(i,f)};b.oncontextmenu=e=>e.preventDefault();b.onclick=e=>{if(!e.detail)tap(i,f)}});
+ onKey=e=>{const k={ArrowLeft:[0,0],ArrowRight:[0,1],KeyA:[1,0],KeyD:[1,1]}[e.code];if(k)tap(...k)};
+ $('#game').style.position='relative';countdown($('#game'),()=>{R.on=true;R.t0=performance.now();if(n===1)loop(()=>{$('#info').textContent=((performance.now()-R.t0)/1000).toFixed(1)+'초'})})}
+
+/* ---------- 3. 회전초밥집 ---------- */
+let Q;
+function sushi(){frame('60초','<div class="order"></div><div class="belt" id="belt"></div><div class="say" id="say" aria-live="polite">주문한 음식을 집어 주세요!</div><div class="bar" style="justify-content:center;font-size:30px" id="pts">0점</div>');
+ const belt=$('#belt');Q={left:60,pts:0,sp:95,want:[],ok:[],pl:[],on:false,guest:0,served:0};
+ const order=()=>{Q.want=Array.from({length:Math.min(4,2+Math.floor(Q.served/2))},()=>rnd(6));Q.ok=Q.want.map(()=>false);Q.guest=(Q.guest+1+rnd(3))%4;show()};
+ const show=()=>{$('.order').innerHTML=pal(Q.guest)+`<div class="want">${Q.want.map((k,i)=>`<span class="${Q.ok[i]?'ok':''}">${food(k)}</span>`).join('')}</div>`;$('#pts').textContent=Q.pts+'점'};
+ const add=x=>{const need=Q.want.filter((k,i)=>!Q.ok[i]),k=need.length&&Math.random()<.45?pick(need):rnd(6),el=document.createElement('button');el.innerHTML=food(k);el.setAttribute('aria-label',foods[k][0]);const p={x,k,el};
+  const hit=()=>{if(!Q.on||p.gone)return;const i=Q.want.findIndex((w,j)=>w===k&&!Q.ok[j]);if(i<0){Q.pts=Math.max(0,Q.pts-5);$('#say').textContent=foods[k][0]+'? 주문에 없어요!';beep(150,.2,'square');show();return}
+   p.gone=true;el.style.visibility='hidden';Q.ok[i]=true;Q.pts+=10;beep(700,.12);$('#say').textContent=foods[k][0]+' 좋아요!';if(Q.ok.every(Boolean)){Q.pts+=20;Q.served++;Q.sp=Math.min(190,Q.sp+9);$('#say').textContent='주문 완성! +20점';beep(1040,.25);order()}else show()};
+  el.onpointerdown=e=>{e.preventDefault();hit()};el.onclick=e=>{if(!e.detail)hit()};belt.append(el);Q.pl.push(p);el.style.transform=`translateX(${x}px)`};
+ order();for(let x=belt.clientWidth-110;x>-120;x-=118)add(x);countdown($('#game'),()=>Q.on=true);$('#game').style.position='relative';
+ loop(dt=>{for(const p of Q.pl){p.x+=Q.sp*dt;p.el.style.transform=`translateX(${p.x}px)`}
+  Q.pl=Q.pl.filter(p=>p.x<belt.clientWidth+20||(p.el.remove(),false));const m=Math.min(...Q.pl.map(p=>p.x),belt.clientWidth);if(m>0)add(m-118);
+  if(Q.on){Q.left-=dt;$('#info').textContent=Math.max(0,Math.ceil(Q.left))+'초';if(Q.left<=0){finish(Q.pts,`손님 ${Q.served}명 대접!`);return false}}})}
+
+/* ---------- 4. 같은 그림 찾기 ---------- */
+let M;
+function memory(){const all=[...foods.map((_,i)=>()=>food(i)),...[0,1,2,3].map(i=>()=>pal(i))],use=shuffle(all.map((_,i)=>i)).slice(0,8);
+ M={c:shuffle([...use,...use]),open:[],done:0,lock:false,t0:performance.now()};
+ frame('0초',`<div class="mem">${M.c.map((k,i)=>`<button data-i="${i}" aria-label="카드 ${i+1}">${all[k]()}</button>`).join('')}</div><div class="say" id="say" aria-live="polite">카드를 두 장 뒤집어요</div>`);
+ app.querySelectorAll('.mem button').forEach((b,i)=>{b.querySelector('svg').setAttribute('aria-hidden','true');b.onclick=()=>{if(M.lock||b.classList.contains('up'))return;b.classList.add('up');beep(520,.08);M.open.push([i,b]);if(M.open.length<2)return;
+  const [[p,a],[q,c]]=M.open;M.open=[];if(M.c[p]===M.c[q]){a.classList.add('done');c.classList.add('done');M.done++;beep(900,.2);$('#say').textContent=`${M.done}쌍 찾았어요!`;if(M.done===8){M.lock=true;const s=+((performance.now()-M.t0)/1000).toFixed(1);after(()=>finish(s,'모두 찾았다!'),600)}}
+  else{M.lock=true;after(()=>{a.classList.remove('up');c.classList.remove('up');M.lock=false},750)}}});
+ loop(()=>{if(M.done===8)return false;$('#info').textContent=Math.floor((performance.now()-M.t0)/1000)+'초'})}
+home();
+</script></body></html>
