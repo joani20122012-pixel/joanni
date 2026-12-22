@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html lang="ko"><head><meta charset="utf-8">
 <title>조앤아이 찰칵 사진관</title>
+<meta name="claude:search" content="아이들과 쓰는 사진 부스. 사진 모양과 배경을 고르고 카메라로 한 컷 또는 네 컷을 찍은 뒤, 글자와 귀여운 동물 스티커를 넣어 사진 한 장으로 저장한다. 연두색 바탕의 손글씨 느낌 화면. Kids photo booth, four-cut photo strip.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gaegu:wght@700&display=swap">
@@ -41,7 +42,7 @@ video{width:100%;height:100%;object-fit:cover;display:block}video.flip{transform
 <section id="done" hidden><h1>완성!</h1><canvas id="sheet" aria-label="완성된 사진"></canvas>
 <p style="text-align:center">친구를 고르고 사진을 톡 누르면 붙어요</p><div class="stamps" id="stamps" style="margin-top:8px"></div>
 <div class="row" style="margin-top:12px;justify-content:center"><button id="undo">친구 하나 떼기</button><span id="again" class="row"></span></div>
-<button class="go" id="save">사진 저장하기</button><div class="row" style="margin-top:12px;justify-content:center"><button id="print">인쇄하기</button><button id="next">다음 친구 찍기</button></div><p id="msg" role="status" style="text-align:center;margin-top:10px"></p></section>
+<button class="go" id="save">사진 저장하기</button><div class="row" style="margin-top:12px;justify-content:center"><button id="print">인쇄하기</button><button id="next">다음 친구 찍기</button></div><p id="msg" role="status" style="text-align:center;margin-top:10px"></p><img id="hold" alt="완성된 사진" hidden style="display:block;max-width:100%;margin:12px auto"></section>
 </main><script>
 const $=s=>document.querySelector(s);
 /* ---------- 친구들 그림 (모두 직접 만든 캐릭터) ---------- */
@@ -101,7 +102,7 @@ async function on(){off();const t=ticket;$('#err').hidden=true;$('#snap').disabl
  try{if(!navigator.mediaDevices?.getUserMedia)throw{name:'none'};
   const s=await navigator.mediaDevices.getUserMedia({audio:false,video:{facingMode:facing,width:{ideal:1920},height:{ideal:1080}}});
   if(t!==ticket){s.getTracks().forEach(k=>k.stop());return}stream=s;const f=s.getVideoTracks()[0].getSettings().facingMode;$('#v').className=(f||facing)==='user'?'flip':'';$('#v').srcObject=s;await $('#v').play().catch(()=>{});if(t===ticket)$('#snap').disabled=false}
- catch(e){if(t!==ticket)return;$('#why').textContent={NotAllowedError:'카메라가 막혀 있어요. 주소창 옆 설정에서 카메라를 허용한 뒤 다시 켜 주세요.',NotFoundError:'카메라를 찾지 못했어요. 사진 불러오기로도 만들 수 있어요.',NotReadableError:'다른 앱이 카메라를 쓰고 있어요. 그 앱을 닫고 다시 켜 주세요.'}[e.name]||'카메라를 켜지 못했어요. 크롬이나 사파리로 열어 주세요.';$('#err').hidden=false}}
+ catch(e){if(t!==ticket)return;$('#why').textContent={NotAllowedError:'카메라가 막혀 있어요. 허용을 누른 뒤 다시 켜 주세요. Claude 앱 안이라면 사파리나 크롬으로 열어 주세요.',NotFoundError:'카메라를 찾지 못했어요. 사진 불러오기로도 만들 수 있어요.',NotReadableError:'다른 앱이 카메라를 쓰고 있어요. 그 앱을 닫고 다시 켜 주세요.'}[e.name]||'카메라를 켜지 못했어요. 크롬이나 사파리로 열어 주세요.';$('#err').hidden=false}}
 function shoot(){show('shoot');$('#cam').style.aspectRatio=LAY[lay].c[0][2]+'/'+LAY[lay].c[0][3];info();on()}
 function info(){$('#ask').textContent=ASK[cur%4];$('#shots').innerHTML='';LAY[lay].c.forEach((_,i)=>{const b=document.createElement('button');b.setAttribute('aria-label',`${i+1}번째 사진 ${cuts[i]?'다시 찍기':'찍기'}`);b.setAttribute('aria-pressed',i===cur);cuts[i]?b.append(cuts[i]):b.textContent=i+1;b.onclick=()=>{if(!busy){cur=i;info()}};$('#shots').append(b)});
  $('#times').innerHTML=[0,3,5].map(s=>`<button aria-pressed="${s===wait}" data-t="${s}">${s?s+'초 뒤':'바로'}</button>`).join('');document.querySelectorAll('[data-t]').forEach(b=>b.onclick=()=>{wait=+b.dataset.t;info()})}
@@ -118,11 +119,15 @@ $('#file').onchange=async e=>{const fs=[...e.target.files];e.target.value='';for
 /* ---------- 완성 ---------- */
 async function finish(){off();show('done');$('#msg').textContent='';stamps();
  $('#again').innerHTML=LAY[lay].c.map((_,i)=>`<button data-r="${i}">${LAY[lay].k>1?i+1+'번 ':''}다시 찍기</button>`).join('');document.querySelectorAll('[data-r]').forEach(b=>b.onclick=()=>{cur=+b.dataset.r;cuts[cur]=null;shoot()});
- draw();try{await Promise.all([document.fonts.load('700 40px Gaegu',cap+'0123456789.'),...spr.map(m=>m.decode())])}catch{}draw()}
+ $('#hold').hidden=true;$('#print').hidden=!!window.claude?.use;draw();try{await Promise.all([document.fonts.load('700 40px Gaegu',cap+'0123456789.'),...spr.map(m=>m.decode())])}catch{}draw()}
 function stamps(){$('#stamps').innerHTML=palName.map((n,i)=>`<button aria-pressed="${i===stamp}" data-s="${i}" aria-label="${n}">${pal(i)}</button>`).join('');document.querySelectorAll('[data-s]').forEach(b=>b.onclick=()=>{stamp=+b.dataset.s;stamps()})}
 $('#sheet').onclick=e=>{const r=$('#sheet').getBoundingClientRect();marks.push({k:stamp,x:(e.clientX-r.left)/r.width*LAY[lay].w,y:(e.clientY-r.top)/r.height*LAY[lay].h});draw()};
 $('#undo').onclick=()=>{marks.pop();draw()};$('#print').onclick=()=>print();$('#next').onclick=()=>{cuts=[];marks=[];cur=0;shoot()};
 $('#save').onclick=()=>$('#sheet').toBlob(async b=>{const d=new Date(),p=n=>String(n).padStart(2,'0'),name=`joanni_${d.getFullYear()}${p(d.getMonth()+1)}${p(d.getDate())}_${p(d.getHours())}${p(d.getMinutes())}${p(d.getSeconds())}.jpg`,f=new File([b],name,{type:'image/jpeg'});
+ /* 비공개 링크(Claude)에서는 전용 저장 기능, 안 되면 길게 눌러 저장 */
+ if(window.claude?.use){const dl=await Promise.race([claude.use('downloads'),new Promise(r=>setTimeout(r,4000))]).catch(()=>null);
+  if(dl)try{await dl.save({filename:name,data:b});$('#msg').textContent='저장했어요!';return}catch(e){if(e?.code==='declined'){$('#msg').textContent='저장을 취소했어요.';return}}
+  $('#hold').src=$('#sheet').toDataURL('image/jpeg',.93);$('#hold').hidden=false;$('#msg').textContent='아래 사진을 길게 눌러 저장해 주세요.';$('#hold').scrollIntoView({block:'center'});return}
  /* 휴대폰은 공유 창(사진 앱에 저장), 컴퓨터는 파일 내려받기 */
  if(matchMedia('(pointer:coarse)').matches&&navigator.canShare?.({files:[f]}))try{await navigator.share({files:[f]});return}catch(e){if(e.name==='AbortError')return}
  const a=document.createElement('a');a.href=URL.createObjectURL(f);a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),9000);$('#msg').textContent='저장했어요!'},'image/jpeg',.93);
