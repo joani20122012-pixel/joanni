@@ -1,4 +1,5 @@
 // 우리 가족 게임마을: 방 하나에 최대 10명을 이어 주는 서버.
+// 서버가 여러 대로 나뉠 수 있어서, 방이 없는 서버에 닿은 휴대폰은 다시 연결해 방을 찾아가요.
 // 이름과 점수는 메모리에만 두고 어디에도 저장하지 않아요.
 import { createServer } from 'node:http';
 import { WebSocketServer } from 'ws';
@@ -76,7 +77,7 @@ wss.on('connection', ws => {
       const id = str(m.id, 40), name = str(m.name, 8), code = str(m.room, 5);
       if (id.length < 8 || !name) return put(ws, { k: 'no', why: 'name' });
       if (m.create) r = newRoom(freeCode());
-      else if (/^\d{5}$/.test(code)) r = rooms.get(code) || (m.resume ? newRoom(code) : null);
+      else if (/^\d{5}$/.test(code)) r = rooms.get(code) || (m.make ? newRoom(code) : null);
       if (!r) return put(ws, { k: 'no', why: 'room' });
       p = r.players.get(id);
       if (!p) {

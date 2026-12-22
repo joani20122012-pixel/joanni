@@ -131,16 +131,19 @@ const GAMES=[
 let ws,room=null,code='',want=null,wait=600,live={},play=null,last=null,tries=0,ping=0;
 const send=m=>{if(ws?.readyState===1)ws.send(JSON.stringify(m))};
 const net=t=>{let n=$('#net');if(!t)return n?.remove();if(!n){n=document.createElement('div');n.id='net';n.setAttribute('role','status');document.body.append(n)}n.textContent=t};
-function connect(){if(!want)return;const w=ws=new WebSocket((location.protocol==='https:'?'wss://':'ws://')+location.host+'/api/ws');
+let born=0,swapping=false;
+function connect(swap=false){if(!want)return;const w=new WebSocket((location.protocol==='https:'?'wss://':'ws://')+location.host+'/api/ws');if(!swap)ws=w;
  w.onopen=()=>{wait=600;w.send(JSON.stringify({k:'hi',id:Me.id,name:Me.name,av:Me.av,...want}))};
- w.onmessage=e=>{if(w===ws)got(JSON.parse(e.data))};
- w.onclose=()=>{if(w!==ws||!want)return;if(room)net('다시 연결하는 중…');setTimeout(connect,wait);wait=Math.min(5000,wait*1.7);if(!room&&++tries>5)fail('연결이 안 돼요. 인터넷을 확인해 주세요.')}}
+ w.onmessage=e=>{const m=JSON.parse(e.data);if(swap){swap=swapping=false;if(m.k!=='room'||!want){w.onclose=null;return w.close()}const old=ws;ws=w;born=Date.now();if(old)setTimeout(()=>old.close(),300)}if(w===ws)got(m)};
+ w.onclose=()=>{if(swap){swapping=false;return}if(w!==ws||!want)return;if(room)net('다시 연결하는 중…');born=0;setTimeout(connect,wait);wait=Math.min(5000,wait*1.7);if(!room&&++tries>5)fail('연결이 안 돼요. 인터넷을 확인해 주세요.')}}
 setInterval(()=>send({k:'ping'}),20000);
+/* 연결은 5분이면 끊겨서, 놀이 사이 쉬는 시간에 미리 새 연결로 갈아타요 */
+setInterval(()=>{if(want&&room&&room.phase!=='play'&&!swapping&&ws?.readyState===1&&Date.now()-born>120e3){swapping=true;connect(true)}},2500);
 document.addEventListener('visibilitychange',()=>{if(!document.hidden&&want&&ws?.readyState>1)connect()});
 function fail(t){want=null;room=null;play=null;try{ws?.close()}catch{}ws=null;net();home(t)}
 function got(m){
- if(m.k==='no')return m.why==='room'&&++tries<4?(ws.onclose=null,ws.close(),setTimeout(connect,900)):fail({room:'그 번호의 방이 없어요. 번호를 다시 봐 주세요.',full:'방이 꽉 찼어요. 10명까지 놀 수 있어요.',kick:'방에서 나왔어요.',name:'이름을 써 주세요.'}[m.why]||'들어갈 수 없어요.');
- if(m.k==='room'){net();tries=0;const fresh=!room;room=m;code=m.code;const mine=m.players.find(p=>p.id===Me.id);want={room:code,resume:1,pts:mine?.pts||0};history.replaceState(null,'','?r='+code);
+ if(m.k==='no')return m.why==='room'&&++tries<(room?60:18)?(ws.onclose=null,ws.close(),room&&net('방을 다시 찾는 중…'),boss()&&tries>14&&(want.make=1),setTimeout(connect,tries<8?120:500)):fail({room:'그 번호의 방이 없어요. 번호를 다시 봐 주세요.',full:'방이 꽉 찼어요. 10명까지 놀 수 있어요.',kick:'방에서 나왔어요.',name:'이름을 써 주세요.'}[m.why]||'들어갈 수 없어요.');
+ if(m.k==='room'){net();tries=0;const fresh=!room;if(!born||fresh)born=Date.now();room=m;code=m.code;const mine=m.players.find(p=>p.id===Me.id);want={room:code,resume:1,pts:mine?.pts||0};history.replaceState(null,'','?r='+code);
   if(fresh)beep(880,.15);
   if(m.phase==='play'){if(play&&last?.k==='done')send(last);if(!play)waiting();else strip();return}
   if(play){play=null;stop()}
@@ -165,7 +168,7 @@ function home(err=''){stop();const inv=urlRoom();scrollTo(0,0);
  <p class="err" role="alert">${esc(err)}</p>
  ${inv?'<button class="red" style="width:100%" id="in">들어가기</button><button type="button" id="other">다른 방으로 가기</button>':`<button class="red" style="width:100%" id="new">새 방 만들기</button><p>이미 방이 있으면 번호 다섯 개를 써요</p><div class="row" style="width:100%;flex-wrap:nowrap"><input id="code" inputmode="numeric" maxlength="5" placeholder="방 번호" aria-label="방 번호" autocomplete="off"><button id="in" style="flex:none">들어가기</button></div>`}</form></div></div>`;
  app.querySelectorAll('[data-p]').forEach(e=>e.onclick=()=>{Me.av=+e.dataset.p;beep(500+Me.av*40,.07);app.querySelectorAll('[data-p]').forEach(x=>{const y=x===e;x.classList.toggle('on',y);x.setAttribute('aria-pressed',y)})});
- const go=w=>{Me.name=$('#nick').value.trim();if(!Me.name){$('.err').textContent='이름을 먼저 써 주세요.';$('#nick').focus();return}save();beep();tries=0;want=w;$('.err').textContent='들어가는 중…';connect()};
+ const go=w=>{Me.name=$('#nick').value.trim();if(!Me.name){$('.err').textContent='이름을 먼저 써 주세요.';$('#nick').focus();return}save();beep();tries=0;want=w;$('.err').textContent='방을 찾는 중…';connect()};
  const join=()=>{const c=inv||$('#code').value.replace(/\D/g,'');if(c.length!==5)return $('.err').textContent='방 번호 다섯 개를 써 주세요.';go({room:c})};
  $('#f').onsubmit=e=>{e.preventDefault();inv||$('#code').value?join():go({create:1})};
  $('#in').onclick=e=>{e.preventDefault();join()};if(!inv)$('#new').onclick=e=>{e.preventDefault();go({create:1})};else $('#other').onclick=()=>{history.replaceState(null,'','/');home()}}

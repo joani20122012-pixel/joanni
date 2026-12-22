@@ -127,7 +127,7 @@ const bindPick=f=>app.querySelectorAll('[data-p]').forEach(b=>b.onclick=()=>{pic
 const nameForm=()=>S.people.length<MAX?`<form class="row" id="add" style="width:100%"><p style="width:100%;text-align:center">이름을 쓰고 캐릭터를 골라요</p>${picker()}<div style="flex:1"><input id="nick" maxlength="8" placeholder="내 이름 쓰기" aria-label="내 이름 쓰기" autocomplete="off"></div><button class="red">참가</button></form>`:'<p>10명이 모두 모였어요!</p>';
 function bindName(again){bindPick();const f=$('#add');if(f)f.onsubmit=e=>{e.preventDefault();const n=$('#nick').value.trim();if(!n)return $('#nick').focus();if(S.people.includes(n)){$('#nick').value='';$('#nick').placeholder='이미 있는 이름이에요';return}S.people.push(n);S.av[n]=picked;picked=(picked+1)%8;S.who=S.people.length-1;save();beep(780);again();$('#nick')?.focus()}}
 function home(){stop();T=null;
- app.innerHTML=`<div class="hero"><h1>우리 가족 게임마을</h1>${land()}</div><div class="snow"><div class="wrap">
+ app.innerHTML=`<div class="hero"><h1>우리 가족 게임마을</h1>${land()}</div><div class="wrap"><a href="https://gajok-game.vercel.app" target="_blank" rel="noopener" style="display:block;text-align:center;background:var(--red);color:#fff;border:3px solid var(--ink);border-radius:18px;padding:14px;font-size:22px;text-decoration:none">각자 휴대폰으로 같이 하기 (2~10명)</a></div><div class="snow"><div class="wrap">
  <div class="games">${GAMES.map((g,i)=>`<button data-g="${i}"><span class="pic" style="background:${g.c}">${g.p()}</span><b>${g.n}</b><small>${g.s}</small></button>`).join('')}</div>
  <div class="sec"><h3>우리 집 1등</h3><div class="rank">${GAMES.map(g=>{const t=top3(g)[0];return `<p><span>${g.n}</span><span>${t?esc(t[0])+' '+t[1]+g.u:'아직 없어요'}</span></p>`}).join('')}</div></div>
  <div class="sec"><h3>참가자 ${S.people.length} / 10</h3>${chips()}</div>
