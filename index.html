@@ -557,10 +557,6 @@ footer a{color:#fff}
 .copy{grid-column:1/-1;border-top:1px solid rgba(255,255,255,.15);padding-top:18px;font-size:14px;color:#a9c4b3}
 @media(max-width:820px){footer .wrap{grid-template-columns:1fr}}
 </style>
-<!-- 우리 원 노래: 스포티파이 플레이어 (Claude 미리보기 화면에서는 보이지 않고, 실제 홈페이지에서 나옵니다) -->
-<section style="padding:40px 0"><div class="wrap"><h3>우리 원 노래</h3>
-<iframe src="https://open.spotify.com/embed/track/0RvTlzTQ90E8wCWarVWeXV" width="100%" height="152" frameborder="0" allow="encrypted-media" loading="lazy" style="border-radius:12px"></iframe>
-</div></section>
 <footer id="contact"><div class="wrap">
 <div>
 <h2>오시는 길</h2>
@@ -578,10 +574,25 @@ footer a{color:#fff}
 <div class="copy">© 구립조앤아이어린이집 · 내용은 2026 운영안내 책자를 바탕으로 하며 어린이집 상황에 따라 바뀔 수 있습니다.</div>
 </div></footer>
 
+<style>
+#bgmBtn{position:fixed;right:16px;bottom:16px;z-index:20;min-height:48px;padding:0 18px;border:0;border-radius:99px;background:var(--green);color:#fff;font:700 15px "Noto Sans KR",sans-serif;box-shadow:0 6px 18px rgba(82,53,29,.25);cursor:pointer}
+#bgmBtn[aria-pressed=false]{background:var(--card);color:var(--ink);border:2px solid var(--line)}
+#bgmBtn:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
+</style>
+<audio id="bgm" src="img/bgm.mp3" loop preload="auto"></audio>
+<button id="bgmBtn" type="button" aria-pressed="false" title="배경음악: 브람스 자장가 (오르골 연주)">♪ 음악 켜기</button>
 <script>
 {
 const hv=document.getElementById('heroVid'),sb=document.getElementById('snd');
-sb.addEventListener('click',()=>{hv.muted=!hv.muted;if(!hv.muted)hv.play().catch(()=>{});sb.textContent=hv.muted?'소리 켜기':'소리 끄기';sb.setAttribute('aria-pressed',String(!hv.muted))});
+const bgm=document.getElementById('bgm'),bb=document.getElementById('bgmBtn');bgm.volume=.35;
+let off=false;try{off=localStorage.getItem('bgmOff')==='1'}catch(e){}
+const bShow=on=>{bb.textContent=on?'♪ 음악 끄기':'♪ 음악 켜기';bb.setAttribute('aria-pressed',String(on))};
+const start=()=>{if(off)return;bgm.play().then(()=>bShow(true)).catch(()=>{})};
+const first=e=>{if(e.target===bb)return;start();['pointerdown','keydown','touchstart'].forEach(t=>removeEventListener(t,first,true))};
+['pointerdown','keydown','touchstart'].forEach(t=>addEventListener(t,first,true));
+bb.addEventListener('click',()=>{if(bgm.paused){off=false;bgm.play().then(()=>bShow(true)).catch(()=>{})}else{off=true;bgm.pause();bShow(false)}try{localStorage.setItem('bgmOff',off?'1':'0')}catch(e){}});
+start();
+sb.addEventListener('click',()=>{hv.muted=!hv.muted;if(!hv.muted){hv.play().catch(()=>{});if(!bgm.paused){bgm.pause();bShow(false)}}sb.textContent=hv.muted?'소리 켜기':'소리 끄기';sb.setAttribute('aria-pressed',String(!hv.muted))});
 const hist=[["2012.07","조앤아이 어린이집 개원"],["2013.07","평가인증 통과"],["2014","관악구 우수 어린이집 선정"],["2015","관악구 우수 어린이집 · 저염 실천 어린이집 선정"],["2016.08","평가인증 재인증"],["2016.11","관악구청 모범 교사 표창 · 서울형 어린이집 통과"],["2017.11","관악구청 모범 교사 표창 · 열린어린이집 우수형 선정"],["2018.03","국공립 어린이집으로 전환"],["2018.09","평가인증 재인증 · 아이조아 컨설팅 수료"],["2018.12","서울시 저염 어린이집 선정"],["2019.03","아토피·천식 지정 어린이집 선정"],["2020.11","열린어린이집 선정"],["2021.11","열린어린이집 재선정"],["2022.11","열린어린이집 재선정"],["2022.12","관악구청 모범 원장 표창"],["2023.01","교사 대 아동비율(0세반 1:2) 개선 시범 어린이집"],["2023.02","평가인증 재인증"],["2023.03","국공립 어린이집 재위탁 선정"],["2023.09","CJ프레시웨이 공모전 ‘아이누리 브로리상’"],["2023.11","업사이클링 명칭 공모전 최우수상 · 서울시 보육대전 1분 영화 장려상"],["2023.12","관악구 ‘서울형 전임교사’ 지원"],["2024.01","거점형 야간연장보육 시설 지정"],["2024.02","서울형 모아어린이집 ‘함께 GREEN 관악’ 선정"],["2024.10","서울시 보육대전 1분 영화 공모전 입선"],["2024.11","관악구청 모범 교사 표창"],["2025.01","관악구 업사이클링 놀이공모전 최우수상"],["2025.11","관악구청 모범 교사 표창"],["2025.12","관악구의회 모범 원장 표창 · 조리사 위생지킴이상"],["2026.02","평가제 시행"]];
 document.getElementById('hist').innerHTML=hist.map(([d,t])=>`<div><span>${d}</span>${t}</div>`).join('');
 
